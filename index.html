@@ -665,5 +665,7 @@ $('#againBtn').addEventListener('click',()=>{closeFin();startGame()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!solo.hidden)closeSolo();else if(!game.hidden)closeGame();else if(!finov.hidden)closeFin()});
 }
 </script>
+<a id="fsLink" href="https://gerrynch.github.io/ivanas-party/" target="_blank" rel="noopener" hidden style="position:fixed;left:12px;top:12px;z-index:9999;padding:10px 16px;border-radius:999px;background:#fff;color:#c2116a;font:800 15px/1.1 system-ui,sans-serif;text-decoration:none;border:3px solid #ff4fa0;box-shadow:0 4px 14px rgba(0,0,0,.35)">📱 Отвори на цял екран</a>
+<script>try{if(window.self!==window.top)document.getElementById('fsLink').hidden=false}catch(e){document.getElementById('fsLink').hidden=false}</script>
 </body>
 </html>
