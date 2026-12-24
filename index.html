@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivana's Party · Играта</title>
+<meta name="claude:search" content="Glittery pink birthday party game for a group of five friends. Fashion-doll figures with real photo faces and platform heels stand on a pink concert stage; hovering one lights her spotlight and song, clicking opens her solo stage with a gift box, starter pack and stats. The birthday girl plays quiz levels against each friend (boxing ring, race, cake fight, karaoke duel), a falling-items catching game and a 25-hit final boss, then a confetti finale, in Y2K glam pink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Y2K glam, loud and girly, made by best friends
+   IDEA: a pink pop-star concert stage where five fashion dolls perform
+   PICTURE: the pink stage with five photo-faced dolls on the platform, spotlights
+   COLOUR+TYPE: glitter hot pink, blush, gold sparkle; Shrikhand chrome title, Rubik text
+   LAYOUT: stage hero; solo stage, game and finale open as full-screen scenes */
+:root{color-scheme:light dark;--card:light-dark(#fff2f8,#3a0d2f);--ink:light-dark(#5a0638,#ffe6f3);--soft:light-dark(#ffd3e8,#5c1949);--hot:#ff2e93;--deep:light-dark(#b0105f,#ff8cc6);--gold:#ffd84d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#d92d84 url(img/glitter.webp) 0 0/420px auto repeat;color:var(--ink);font:600 17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(3vw,10px)}
+h2{font:400 clamp(30px,6vw,48px)/1.1 Shrikhand,Rubik,sans-serif;margin:0;color:#fff;text-shadow:0 0 14px #ff8cc6,0 3px 0 #b0105f;text-wrap:balance}
+.pill{display:inline-block;background:rgba(90,6,56,.78);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600}
+.note{font-size:14px;font-weight:400;margin:0}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{font:800 17px Rubik,sans-serif;min-height:48px;padding:10px 26px;border:3px solid #fff;border-radius:999px;background:linear-gradient(180deg,#ff8cc6,var(--hot));color:#fff;box-shadow:0 5px 0 #a80d58,0 0 22px rgba(255,255,255,.6);cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a80d58}
+.btn.big{font-size:22px;padding:14px 40px}
+.ghost{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #fff;background:rgba(90,6,56,.6);color:#fff;font:800 15px Rubik,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Ivana's Party">
+<meta name="theme-color" content="#ff4fa0">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+<style>
+/* fashion doll */
+.g{position:relative;display:block;border:0;background:none;padding:0;color:#fff;font:inherit;cursor:pointer;width:100%}
+.fig{position:relative;display:block;width:100%;aspect-ratio:100/271;z-index:2;transform-origin:50% 100%;transition:filter .3s}
+.head.auto{aspect-ratio:420/519;object-fit:cover;object-position:50% 25%;-webkit-mask-image:radial-gradient(ellipse 40% 47% at 47% 47%,#000 90%,transparent 100%);mask-image:radial-gradient(ellipse 40% 47% at 47% 47%,#000 90%,transparent 100%)}
+.head{position:absolute;left:0;top:0;width:100%;transform-origin:47% 80%;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(60,0,30,.35))}
+.body{position:absolute;left:6.8%;top:35%;width:80%;overflow:visible;z-index:1;filter:drop-shadow(0 4px 6px rgba(60,0,30,.3))}
+.armR{transform-origin:69px 18px;transform-box:view-box}.armL{transform-origin:31px 18px;transform-box:view-box}
+.phone,.glove{display:none}.selfie .phone,.boxer .glove{display:inline}
+.bub{position:absolute;left:46.8%;top:29.8%;width:28%;aspect-ratio:1;border-radius:50%;z-index:3;background:radial-gradient(circle at 35% 30%,#fff 0 7%,#ffa3d2 9%,#ff4fa8 72%);box-shadow:0 0 0 2px rgba(255,255,255,.5) inset;transform:translate(-50%,-50%) scale(0);pointer-events:none}
+.fx{position:absolute;z-index:3;pointer-events:none;opacity:0}
+.ped{position:absolute;left:50%;bottom:-3%;width:170%;height:7%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(60,0,30,.45),transparent);z-index:1;transition:background .3s}
+.nm{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:10px;background:linear-gradient(#ff8cc6,#ff2e93);border:2px solid #fff;border-radius:999px;padding:2px 12px;font:800 clamp(11px,1.5vw,15px) Rubik,sans-serif;white-space:nowrap;z-index:4;box-shadow:0 0 12px rgba(255,255,255,.6)}
+.beam{position:absolute;left:50%;bottom:0;width:320%;height:64cqh;transform:translateX(-50%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);background:linear-gradient(rgba(255,255,255,.9),rgba(255,220,240,.15));opacity:0;transition:opacity .25s;z-index:0;pointer-events:none}
+.g.on .beam{opacity:1}.g.on .ped{background:radial-gradient(closest-side,#fff,rgba(255,200,230,.5),transparent)}
+.splat{position:absolute;left:12%;top:14%;width:72%;height:30%;z-index:4;pointer-events:none;border-radius:46% 54% 40% 60%/55% 45% 60% 40%;background:radial-gradient(circle at 30% 40%,#ff4fa8 0 4%,transparent 5%),radial-gradient(circle at 66% 30%,#ffd84d 0 4%,transparent 5%),radial-gradient(circle at 55% 66%,#3ec7c2 0 4%,transparent 5%),radial-gradient(circle at 50% 45%,#fff 0 58%,#ffe3f1 60% 70%,transparent 71%);animation:splatin .3s ease-out}
+@keyframes splatin{from{transform:scale(.2)}}
+/* movements */
+.fig{animation:breathe 3s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes breathe{50%{transform:scale(1.012,.994)}}
+.twirl .head{animation:tilt 2.4s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
+.twirl .armR{animation:twirl 1s ease-in-out infinite}
+@keyframes twirl{0%,100%{transform:rotate(-158deg)}50%{transform:rotate(-170deg) translate(2px,-2px)}}
+.gum .head{animation:chew .45s ease-in-out infinite}
+@keyframes chew{50%{transform:translateY(1%) scaleY(.988)}}
+.gum .bub{animation:gum 3.2s ease-in infinite;animation-delay:var(--d,0s)}
+@keyframes gum{0%,25%{transform:translate(-50%,-50%) scale(0);opacity:1}72%{transform:translate(-50%,-50%) scale(1);opacity:1}75%{transform:translate(-50%,-50%) scale(1.2);opacity:0}100%{transform:translate(-50%,-50%) scale(0);opacity:0}}
+.sway .fig{animation:hips 1.4s ease-in-out infinite}
+@keyframes hips{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+.sway .armR{animation:swing 1.4s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-8deg)}}
+.twerk .fig{animation:twerk .38s ease-in-out infinite;transform-origin:50% 62%}
+@keyframes twerk{0%,100%{transform:rotate(-7deg) translateX(-2%)}50%{transform:rotate(7deg) translateX(2%) translateY(-2%)}}
+.twerk .armR{transform:rotate(25deg)}.twerk .armL{transform:rotate(-25deg)}
+.selfie .armR{transform:rotate(-140deg)}.selfie .head{transform:rotate(6deg)}
+.selfie .fx{right:-12%;top:6%;width:22%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 18px 8px #fff;animation:flash 2.2s infinite}
+@keyframes flash{0%,82%,100%{opacity:0}86%{opacity:1}}
+.kiss .armR{animation:blow 2.4s ease-in-out infinite}
+@keyframes blow{0%,100%{transform:rotate(8deg)}35%,55%{transform:rotate(-150deg)}}
+.kiss .fx{left:34%;top:26%;color:#ff2e93;font:800 clamp(16px,2.4vw,28px) Rubik;text-shadow:0 0 6px #fff;animation:heart 2.4s ease-out infinite}
+@keyframes heart{0%,45%{opacity:0;transform:translate(0,0) scale(.5)}55%{opacity:1}100%{opacity:0;transform:translate(-60%,-140%) scale(1.5)}}
+.updance .fig{animation:updance .5s ease-in-out infinite}
+@keyframes updance{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6%) rotate(4deg)}}
+.updance .armR{animation:upR .5s ease-in-out infinite}.updance .armL{animation:upL .5s ease-in-out infinite}
+@keyframes upL{0%,100%{transform:rotate(95deg)}50%{transform:rotate(125deg)}}
+.handsup .fig{animation:hbounce .9s ease-in-out infinite}
+@keyframes hbounce{50%{transform:translateY(-3%)}}
+.handsup .armR{animation:waveR .45s ease-in-out infinite}.handsup .armL{animation:waveL .45s ease-in-out infinite}
+@keyframes waveR{0%,100%{transform:rotate(-148deg)}50%{transform:rotate(-178deg)}}
+@keyframes waveL{0%,100%{transform:rotate(128deg)}50%{transform:rotate(158deg)}}
+.party .fig{animation:dance .7s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes dance{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-5%)}}
+.party .armR{animation:upR .7s ease-in-out infinite}
+@keyframes upR{0%,100%{transform:rotate(-120deg)}50%{transform:rotate(-165deg)}}
+.boxer .armR{animation:guard .8s ease-in-out infinite}
+@keyframes guard{0%,100%{transform:rotate(-120deg)}50%{transform:rotate(-112deg)}}
+.g.punch .armR{animation:none!important;transform:rotate(-90deg)!important}
+.g.sing .armR{animation:none!important;transform:rotate(-150deg)!important}
+</style>
+
+<style>
+.top{padding:clamp(14px,3vw,30px) 0 50px}
+.hero{position:relative;container-type:size;aspect-ratio:3/2;background:#e86aa8 url(img/stage.webp) center/cover;border-radius:26px;overflow:hidden;border:4px solid #fff;box-shadow:0 0 0 4px #ff8cc6,0 20px 50px rgba(80,0,45,.5)}
+.hero::before{content:"";position:absolute;inset:0;background:rgba(40,0,28,.55);opacity:0;transition:opacity .3s;z-index:1;pointer-events:none}
+.hero.lit::before{opacity:1}
+.ttl{position:absolute;left:0;right:0;top:14.5%;z-index:2;margin:0;text-align:center;font:400 clamp(30px,8.6cqw,118px)/1 Shrikhand,Rubik,sans-serif;pointer-events:none}
+.chrome span,.ttl span{display:inline-block;background:linear-gradient(180deg,#fff 0%,#ffe1f1 42%,#ff4fa8 52%,#ffd1ea 78%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #b0105f;filter:drop-shadow(0 0 10px #fff) drop-shadow(0 5px 0 #8e0a4f);animation:hop 2.2s ease-in-out infinite;padding:0 .02em}
+@keyframes hop{50%{transform:translateY(-6%) rotate(-3deg)}}
+.spk{position:absolute;z-index:2;width:3.4cqw;fill:#fff;filter:drop-shadow(0 0 6px #fff);animation:twk 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes twk{50%{transform:scale(.3) rotate(45deg);opacity:.3}}
+.lineup{position:absolute;left:9%;right:9%;bottom:31.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;justify-items:center;z-index:3}
+.lineup .g{width:min(100%,13.5cqh)}
+.lineup .g.star{width:min(118%,15.5cqh);z-index:2}
+.crown{position:absolute;left:47%;top:-9%;transform:translateX(-50%);font-size:clamp(14px,4.2cqh,46px);z-index:5;filter:drop-shadow(0 0 8px #ffd84d);animation:crown 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes crown{50%{transform:translateX(-50%) translateY(-12%) rotate(-6deg)}}
+.g.star .nm{background:linear-gradient(#ffe680,#ffd84d);color:#7a0a4a}
+.frow .g.star{width:min(118%,38cqh)}
+.lineup.lit .g:not(.on) .fig{filter:brightness(.4) saturate(.6)}
+.hint{text-align:center;margin:14px 0 0}
+@media(max-width:700px){.hero{aspect-ratio:4/5}.ttl{font-size:12.5cqw;top:13%}.lineup{left:3%;right:3%}.spk{width:6cqw}}
+#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#mute{position:fixed;top:12px;right:12px;z-index:35;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #fff;background:var(--hot);color:#fff;font:800 14px Rubik,sans-serif;cursor:pointer}
+</style>
+<div class="wrap top">
+  <section class="hero" id="hero" aria-label="Сцената">
+    <h1 class="ttl" id="ttl" aria-label="Ivana's Party"></h1>
+    <svg class="spk" style="left:20%;top:13%" viewBox="0 0 20 20"><path d="M10 0 12 8 20 10 12 12 10 20 8 12 0 10 8 8Z"/></svg>
+    <svg class="spk" style="right:21%;top:27%;animation-delay:.5s" viewBox="0 0 20 20"><path d="M10 0 12 8 20 10 12 12 10 20 8 12 0 10 8 8Z"/></svg>
+    <svg class="spk" style="left:30%;top:31%;width:2cqw;animation-delay:1s" viewBox="0 0 20 20"><path d="M10 0 12 8 20 10 12 12 10 20 8 12 0 10 8 8Z"/></svg>
+    <div class="lineup" id="lineup"></div>
+  </section>
+  <p class="hint"><span class="pill">Посочи момиче: светва прожектор и тръгва нейната песен. Цъкни, за да отвориш сцената ѝ.</span></p>
+  <p class="hint" style="margin-top:22px"><button class="btn big" id="playBtn" type="button">Започни играта</button></p>
+  <p class="hint"><span class="pill" style="font-weight:400;font-size:14px">Проба: едно лице на всички, примерни дрехи, въпроси, мелодии и звуци.</span></p>
+</div>
+<button id="mute" type="button" aria-pressed="false">Звук: вкл.</button>
+
+<style>
+.solo{position:fixed;inset:0;z-index:25;overflow:auto;background:linear-gradient(rgba(35,0,28,.55),rgba(35,0,28,.8)),#3d0228 url(img/lights.webp) center/cover}
+.solo .in{position:relative;max-width:920px;margin:0 auto;padding:70px 16px 40px;display:grid;gap:22px;justify-items:center}
+.back{position:fixed;top:12px;left:12px;z-index:30}
+.board{width:min(580px,100%);background:linear-gradient(rgba(255,240,248,.86),rgba(255,240,248,.92)),url(img/gems.webp) center/cover;color:#5a0638;border:4px solid #fff;border-radius:26px;padding:18px 22px;box-shadow:0 0 0 4px #ff8cc6,0 0 40px rgba(255,140,198,.6)}
+.board h2{color:#b0105f;text-shadow:none}
+.board .tt{margin:0 0 10px;font-weight:600}
+.bar{display:grid;grid-template-columns:9em 1fr 3em;gap:8px;align-items:center;font-size:14px}
+.bar i{height:14px;border-radius:9px;background:#ffd3e8;overflow:hidden}.bar i b{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--hot));border-radius:9px;transition:width 1s}
+.pw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;font-size:15px}.pw div{background:rgba(255,211,232,.9);border-radius:14px;padding:8px 12px}
+.soloRow{display:grid;grid-template-columns:minmax(0,170px) minmax(0,320px);gap:clamp(14px,5vw,60px);align-items:end;justify-content:center;width:100%}
+.soloGirl{position:relative;container-type:size;height:470px;display:grid;align-items:end;justify-items:center}
+.soloGirl .g{cursor:default;width:min(100%,170px)}
+.soloGirl .beam{opacity:1;height:110cqh}
+.soloGirl .ped{background:radial-gradient(closest-side,#fff,rgba(255,200,230,.5),transparent)}
+.say{position:absolute;left:66%;top:2%;z-index:5;background:#fff;color:#5a0638;border-radius:18px 18px 18px 4px;padding:8px 14px;font-size:15px;width:max-content;max-width:190px;opacity:0;transform:scale(.6);transform-origin:0 100%;transition:.2s;pointer-events:none}
+.say.show{opacity:1;transform:none}
+.giftZone{position:relative;height:470px;container-type:size}
+.gift{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:58%;border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;gap:6px;color:#fff;font:800 15px Rubik;z-index:1}
+.stks{position:absolute;inset:0;z-index:2;pointer-events:none}
+.stk{position:absolute;left:var(--x);top:var(--y);width:31cqw;margin:0;transform:translate(-50%,-50%) rotate(var(--r));display:grid;justify-items:center;gap:4px;pointer-events:auto;cursor:pointer;animation:fly .75s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--dl)}
+@keyframes fly{from{left:50%;top:78%;transform:translate(-50%,-50%) scale(.1) rotate(0);opacity:0}}
+.sti{width:100%;aspect-ratio:1;display:grid;place-items:center;animation:bobs 2.6s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes bobs{50%{transform:translateY(-6%) rotate(3deg)}}
+.sti img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(60,0,30,.45))}
+.sti.ph{background:#fff;padding:6%;border-radius:20%;box-shadow:0 0 0 3px #ffd1ea,0 6px 12px rgba(60,0,30,.45)}
+.sti.ph img{object-fit:cover;border-radius:15%;filter:none}
+.sti .emo{width:86%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15cqw;line-height:1;box-shadow:0 0 0 4px #ffd1ea,0 6px 10px rgba(60,0,30,.45)}
+.stk figcaption{background:#fff;color:#5a0638;border-radius:999px;padding:2px 9px;font:800 clamp(11px,3.6cqw,13px)/1.2 Rubik;text-align:center;max-width:130%;box-shadow:0 2px 6px rgba(60,0,30,.35)}
+.stk.wig .sti{animation:wig .4s ease}
+@keyframes wig{30%{transform:scale(1.15) rotate(-8deg)}70%{transform:scale(1.1) rotate(8deg)}}
+.gift svg{width:100%;overflow:visible;filter:drop-shadow(0 0 16px rgba(255,140,198,.8))}
+.gift.shake svg{animation:shk .12s linear 6}
+@keyframes shk{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+#lid{transition:transform .6s cubic-bezier(.2,1.6,.4,1),opacity .6s}
+.opened #lid{transform:translate(40px,-90px) rotate(35deg);opacity:0}
+.pack{width:min(760px,100%);display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:0;margin:0;list-style:none}
+.pack li{background:#fff;color:#5a0638;border:3px solid #ff8cc6;border-radius:18px;padding:12px;text-align:center;font-size:15px;opacity:0;transform:translateY(-60px) scale(.3);animation:out .5s cubic-bezier(.2,1.5,.4,1) forwards;box-shadow:0 0 18px rgba(255,140,198,.6)}
+.pack li b{display:block;font-size:30px;line-height:1.2}
+@keyframes out{to{opacity:1;transform:none}}
+@media(max-width:560px){.soloRow{grid-template-columns:minmax(0,110px) minmax(0,1fr)}.soloGirl,.giftZone{height:380px}.bar{grid-template-columns:7.5em 1fr 3em}.pw{grid-template-columns:1fr}.say{left:40%;top:-4%}}
+</style>
+<div class="solo" id="solo" hidden role="dialog" aria-modal="true" aria-label="Сцената на момичето">
+  <button class="ghost back" id="back" type="button">← Към сцената</button>
+  <div class="in" id="soloIn"></div>
+</div>
+
+<style>
+.game{position:fixed;inset:0;z-index:26;overflow:auto;background:#3d0228 url(img/glitter.webp) 0 0/420px auto repeat}
+.gin{max-width:1000px;margin:0 auto;padding:12px 12px 30px;display:grid;gap:12px}
+.ghud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 120px 0 170px;min-height:52px;color:#fff}
+.ghud .lvname{font:400 clamp(20px,3.6vw,30px) Shrikhand,Rubik;text-shadow:0 3px 0 #b0105f}
+.score{margin-left:auto;background:rgba(90,6,56,.8);border:2px solid #fff;border-radius:999px;padding:4px 14px;font-weight:800;white-space:nowrap}
+.arena{position:relative;container-type:size;height:min(54vh,440px);min-height:330px;border-radius:24px;overflow:hidden;border:4px solid #fff;box-shadow:0 0 0 4px #ff8cc6}
+.ft{position:absolute;bottom:7%;width:25cqh;transition:left .7s cubic-bezier(.3,1.2,.5,1);z-index:2}
+.ft .nm,.ft .beam{display:none}
+.ft .tag{position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);background:#fff;color:#b0105f;border-radius:999px;padding:0 10px;font:800 13px Rubik;white-space:nowrap;z-index:5}
+.act{transform-origin:50% 100%}
+.flip{transform:scaleX(var(--f,1))}
+.act.lunge{animation:lunge .5s ease}
+@keyframes lunge{40%{transform:translateX(calc(var(--dir)*85%))}}
+.act.hit{animation:hitk .6s ease}
+@keyframes hitk{30%{transform:translateX(calc(var(--dir)*-30%)) rotate(calc(var(--dir)*-14deg));filter:brightness(1.4) saturate(3)}}
+.act.trip{animation:trip 1.1s ease}
+@keyframes trip{25%,65%{transform:rotate(calc(var(--dir)*80deg)) translateY(8%)}}
+.act.runb{animation:runb .3s ease-in-out infinite}
+@keyframes runb{50%{transform:translateY(-6%) rotate(3deg)}}
+.act.sad{filter:grayscale(.6) brightness(.7)}
+.act.yay{animation:yay .5s ease 2}
+@keyframes yay{50%{transform:translateY(-12%)}}
+.boom{position:absolute;z-index:6;font:400 clamp(28px,9cqh,52px) Shrikhand,Rubik;color:var(--gold);-webkit-text-stroke:2px #b0105f;text-shadow:0 4px 0 #b0105f;pointer-events:none;transform:translate(-50%,-50%);animation:boom .9s ease-out forwards;white-space:nowrap}
+@keyframes boom{0%{transform:translate(-50%,-50%) scale(.3) rotate(-12deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.2) rotate(6deg);opacity:1}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
+.ring{background:linear-gradient(#5a0638 0 52%,#ff8cc6 52%)}
+.ring::before{content:"";position:absolute;left:4%;right:4%;top:30%;height:44%;border-top:5px solid #fff;border-bottom:5px solid #fff;background:linear-gradient(transparent 46%,#ff2e93 46% 54%,transparent 54%);z-index:1}
+.ring::after{content:"";position:absolute;left:2%;right:2%;top:24%;height:56%;border-left:14px solid var(--gold);border-right:14px solid var(--gold);z-index:1}
+.race{background:linear-gradient(#ffc2e0 0 30%,transparent 30%),repeating-linear-gradient(90deg,#e0136f 0 80px,#d01062 80px 160px)}
+.race::before{content:"";position:absolute;left:0;right:0;top:30%;bottom:0;background:linear-gradient(transparent 48%,rgba(255,255,255,.85) 48% 50%,transparent 50%)}
+.race.go{animation:trk .5s linear infinite}
+@keyframes trk{to{background-position:0 0,-160px 0}}
+.finish{position:absolute;right:7%;top:30%;bottom:0;width:18px;background:repeating-conic-gradient(#fff 0 25%,#1c1418 0 50%) 0 0/18px 18px;z-index:1}
+.cake{background:linear-gradient(transparent 70%,#c20c66 70%),repeating-conic-gradient(#fff 0 25%,#ffc2e0 0 50%) 0 0/40px 40px}
+.cake::before{content:"";position:absolute;left:0;right:0;top:70%;height:8px;background:#ff8cc6}
+.torta{position:absolute;left:0;top:0;width:13cqh;height:10cqh;z-index:7;background:linear-gradient(#fff 0 22%,#ff8cc6 22% 50%,#fff 50% 60%,#ff2e93 60%);border-radius:10px 10px 6px 6px;pointer-events:none}
+.karaoke{background:linear-gradient(rgba(60,0,40,.15),rgba(60,0,40,.5)),url(img/disco.webp) center 30%/cover}
+.karaoke::before{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#ff8cc6,#c20c66);border-top:4px solid #fff}
+.persuade{background:radial-gradient(circle at 82% 14%,#fff7c2 0 5%,#ffe066 6% 9%,transparent 10%),linear-gradient(#8fe9f5 0 40%,#3cc9da 40% 50%,#22b3c7 50% 56%,#f7e3b5 56%)}
+.persuade::before{content:"";position:absolute;left:0;right:0;top:44%;height:10%;background:repeating-linear-gradient(90deg,transparent 0 30px,rgba(255,255,255,.55) 30px 46px,transparent 46px 70px);opacity:.6;animation:wave 3s linear infinite}
+@keyframes wave{to{background-position:70px 0}}
+.palm{position:absolute;bottom:38%;width:22cqh;z-index:1;pointer-events:none}.palm.l{left:-2%}.palm.r{right:-3%;transform:scaleX(-1)}
+.resist{position:absolute;left:50%;top:3%;transform:translateX(-50%);z-index:6;width:min(60%,360px);background:#fff;border:3px solid var(--hot);border-radius:16px;padding:6px 10px;text-align:center;font:800 clamp(12px,3.6cqh,16px) Rubik;color:#5a0638}
+.resist i{display:block;height:12px;margin-top:4px;border-radius:8px;background:#ffd3e8;overflow:hidden}.resist b{display:block;height:100%;width:100%;background:linear-gradient(90deg,#1f9d55,#ffd84d,#e0134f);transition:width .6s}
+.psay{position:absolute;top:20%;z-index:7;max-width:44%;background:#fff;color:#4a0530;border:3px solid var(--hot);border-radius:18px;padding:6px 12px;font:900 clamp(13px,4.2cqh,20px)/1.2 Rubik;box-shadow:0 4px 0 #b0105f;pointer-events:none}
+.psay.l{left:3%}.psay.r{right:3%;text-align:right}
+.psay.pop{animation:bpop2 .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bpop2{from{transform:scale(.4) rotate(-5deg)}}
+.plane{position:absolute;top:8%;left:-60%;z-index:8;display:flex;align-items:center;gap:6px;white-space:nowrap;animation:fly2 3.6s linear forwards;pointer-events:none}
+.plane b{font-size:10cqh}.plane span{background:#fff;border:3px solid var(--hot);border-radius:999px;padding:2px 12px;font:900 clamp(14px,4.5cqh,22px) Rubik;color:#b0105f}
+@keyframes fly2{to{left:110%;transform:translateY(-20%)}}
+.mic{position:absolute;left:0;top:0;width:6cqh;z-index:7;transition:transform .5s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+.notef{position:absolute;z-index:6;color:#fff;font:800 clamp(20px,6cqh,34px) Rubik;text-shadow:0 0 8px #ff2e93;pointer-events:none;animation:nf 1.4s ease-out forwards}
+@keyframes nf{to{transform:translate(var(--nx),-120px) rotate(20deg);opacity:0}}
+.qp{background:var(--card);border-radius:24px;padding:16px 18px;border:4px solid #ff8cc6;box-shadow:0 0 24px rgba(255,140,198,.6)}
+.qp .qn{font-size:14px;font-weight:600;color:var(--deep);margin:0}
+.qp h3{margin:2px 0 12px;font:800 clamp(19px,3vw,24px)/1.25 Rubik;text-wrap:balance}
+.ans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ans button{min-height:56px;border:3px solid #ff8cc6;border-radius:18px;background:#fff;color:#5a0638;font:700 16px Rubik;padding:8px 12px;cursor:pointer;transition:transform .1s}
+.ans button:hover{transform:translateY(-2px)}
+.ans button.ok{background:#c8f7d8;border-color:#1f9d55}.ans button.no{background:#ffd6de;border-color:#d1123f}
+.ans button:disabled{cursor:default}
+.fb{margin:12px 0 0;font-weight:800;min-height:1.5em}
+.res{display:grid;gap:12px;justify-items:center;text-align:center}
+.res .big{font:400 clamp(24px,4.6vw,36px)/1.15 Shrikhand,Rubik;color:#b0105f}
+.catch{touch-action:none;cursor:pointer;background:repeating-linear-gradient(90deg,#fff 0 30px,#ff8cc6 30px 60px) 0 0/100% 12% no-repeat,linear-gradient(transparent 84%,#c20c66 84%),#ffe3f1 url(img/stars.webp) center/cover}
+.catch:focus-visible{outline:3px solid var(--gold)}
+.it{position:absolute;left:0;top:0;font-size:7cqh;line-height:1;z-index:4;will-change:transform;pointer-events:none}
+.ft.player{transition:none;width:17cqh;bottom:2%;z-index:3}
+.ft.mini{width:12cqh}
+.act.oops{animation:oops 1s ease-in-out infinite}
+@keyframes oops{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.balc{position:absolute;left:0;width:26%;top:62%;height:10px;background:#fff;border-radius:0 6px 6px 0;box-shadow:0 4px 0 #ff8cc6;z-index:1}
+.bossar{background:linear-gradient(rgba(40,0,30,.15),rgba(40,0,30,.5)),#3d0228 url(img/lights.webp) center 40%/cover}
+.bossar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(#ff8cc6,#c20c66);border-top:4px solid #fff}
+.boss{position:absolute;right:5%;bottom:9%;width:62cqh;max-width:56%;border:0;background:none;padding:0;cursor:pointer;z-index:3;animation:bidle 1.2s ease-in-out infinite;touch-action:manipulation}
+.boss svg{width:100%;display:block;overflow:visible}
+@keyframes bidle{50%{transform:translateY(-4%) rotate(2deg)}}
+.boss.hit{animation:bhit .3s}
+@keyframes bhit{30%{transform:scale(.9) rotate(-7deg);filter:brightness(1.8)}}
+.boss.dead{animation:bdead .9s forwards}
+@keyframes bdead{to{transform:scale(1.8) rotate(30deg);opacity:0}}
+.bsay{position:absolute;z-index:8;left:50%;top:4%;transform:translateX(-50%);background:#fff;color:#4a0530;border:4px solid var(--hot);border-radius:22px;padding:8px 16px;font:900 clamp(18px,7cqh,36px)/1.15 Rubik,sans-serif;text-align:center;width:max-content;max-width:min(86%,520px);box-shadow:0 6px 0 #b0105f,0 0 24px rgba(255,255,255,.7);pointer-events:none}
+.bsay::after{content:"";position:absolute;right:22%;bottom:-18px;border:10px solid transparent;border-top:14px solid var(--hot)}
+.bsay.pop{animation:bpop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bpop{from{transform:translateX(-50%) scale(.4) rotate(-6deg)}}
+.boom.txt{font-size:clamp(17px,5.6cqh,30px);white-space:normal;width:max-content;max-width:55cqw;text-align:center;line-height:1.1;-webkit-text-stroke:1.5px #b0105f}
+.hp{height:22px;border-radius:12px;background:#ffd3e8;overflow:hidden;border:2px solid #ff8cc6}.hp b{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--hot),var(--gold));transition:width .15s}
+@media(max-width:640px){.ans{grid-template-columns:1fr}.ghud{padding:52px 0 0}.arena{height:46vh}}
+</style>
+<div class="game" id="game" hidden role="dialog" aria-modal="true" aria-label="Играта">
+  <button class="ghost back" id="gBack" type="button">← Към сцената</button>
+  <div class="gin">
+    <div class="ghud"><span class="lvname" id="lvName"></span><span class="score" id="score"></span></div>
+    <div class="arena" id="arena"></div>
+    <div class="qp" id="qp" aria-live="polite"></div>
+    <p class="note" style="color:#fff;text-align:center">Примерни въпроси. Всяка от вас ще напише своите за Ивана.</p>
+  </div>
+</div>
+
+<style>
+.finov{position:fixed;inset:0;z-index:27;overflow:auto;background:linear-gradient(rgba(35,0,28,.3),rgba(35,0,28,.7)),#3d0228 url(img/lights.webp) center/cover}
+.fin{max-width:980px;margin:0 auto;padding:70px 14px 40px;display:grid;gap:20px;justify-items:center;text-align:center;color:#fff}
+.fin .chrome{font:400 clamp(40px,9vw,96px)/1.05 Shrikhand,Rubik;margin:0}
+.frow{container-type:size;width:100%;height:clamp(300px,52vh,460px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;justify-items:center;padding:0 3%;background:radial-gradient(60% 30% at 50% 100%,rgba(255,255,255,.5),transparent)}
+.frow .g{width:min(100%,34cqh);cursor:default}
+.frow .nm{font-size:13px}
+.frow .party .fig{animation:jump .62s cubic-bezier(.3,0,.4,1) infinite;animation-delay:var(--d,0s)}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1.05,.95)}15%{transform:translateY(0) scale(.96,1.05)}50%{transform:translateY(-24%) scale(.98,1.02)}85%{transform:translateY(0) scale(1.03,.97)}}
+.frow .party .armR{animation:upR .31s ease-in-out infinite}
+.frow{height:clamp(340px,60vh,520px);padding-top:6%}
+.letter{max-width:36em;background:linear-gradient(rgba(255,240,248,.9),rgba(255,240,248,.95)),url(img/gems.webp) center/cover;color:#5a0638;border-radius:22px;padding:20px 24px;text-align:left;font-weight:400;border:4px solid #fff;margin-top:20px}
+.letter p{margin:0 0 10px}
+.clue{background:var(--gold);color:#5a0638;border-radius:20px;padding:14px 22px;max-width:36em;border:3px solid #fff}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+</style>
+<div class="finov" id="finov" hidden role="dialog" aria-modal="true" aria-label="Финалът">
+  <button class="ghost back" id="fBack" type="button">← Към сцената</button>
+  <div class="fin">
+    <h2 class="chrome" id="fTitle" aria-label="Happy Birthday, Ivana!"></h2>
+    <span class="pill" id="fScore"></span>
+    <div class="frow" id="frow"></div>
+    <div class="row"><button class="btn" id="songBtn" type="button">Пусни песента пак</button><button class="ghost" id="againBtn" type="button">Играй отначало</button></div>
+  </div>
+</div>
+<canvas id="conf" hidden></canvas>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const HEAD='img/head.webp',SKIN='#dd9878';
+const G=[
+ {name:'Ивана',head:'img/ivana2.webp',hs:'width:123.81%;left:-11.9%;top:-7.03%',anim:'gum',top:'tank',tc:'#ffffff',ta:'#ff2e93',bot:'flare',bc:'#2f3e66',belt:'#1c1418',shoe:'platform',sc:'#ff8cc6',mel:[76,79,83,79,81,79,76,74],
+  title:'Рожденицата',items:[['🏝️','Малдиви','img/stk/ivana-mald.webp'],['🥑','Хосо авокадо','img/stk/ivana-avo.webp'],['🐹','Морско свинче','img/stk/ivana-pig.webp'],['☕','Кафенце','img/stk/ivana-cof.webp'],['🩺','Ветеринарка','img/stk/ivana-vet.webp'],['💸','Пари','img/stk/magi-pari.webp']],
+  say:['И някви такива...','Ох, криииндж!','ЛЕСБИЙКИ!','За стори става ли, или съм странна?'],stats:[['Селфита',95],['Танци на маса',88],['Точност',40]],power:'Бие чекии на кучета без пари',weak:'Нетърпелива е'},
+ {name:'Гери',head:'img/head.webp',anim:'gum',top:'tube',tc:'#1c1418',ta:'#ff8cc6',bot:'mini',bc:'#ff4fa8',belt:'#ffffff',shoe:'boots',sc:'#ffffff',mel:[72,76,72,79,77,76,74,72],
+  title:'Кралицата на балончетата',items:[['🇺🇸','Американското знаме','img/stk/geri-flag.webp'],['📄','Флаери','img/stk/geri-fly.webp'],['🎨','Рисуване','img/stk/geri-art.webp'],['🎤','Концерти','img/stk/geri-conc.webp'],['🛍️','TJ Maxx','img/stk/geri-tj.webp'],['💄','Гримове','img/stk/geri-mk.webp']],
+  say:['Бобец!'],vo:[['бобец','audio/geri-v1.mp3']],stats:[['Прекарва време с Ради',10],['Палачинка с фъстъчено масло',1]],power:'Креативност',weak:'Не може да гълта хапчета'},
+ {name:'Маги',song:'audio/magi-song2.mp3',head:'img/magi.webp',hs:'width:119.05%;left:-9.52%;top:-7.03%',anim:'handsup',top:'tank',tc:'#f3c6ff',ta:'#9b2fd6',bot:'cargo',bc:'#9b6bd6',belt:'#1c1418',shoe:'platform',sc:'#1c1418',mel:[67,71,74,71,76,74,71,69],
+  title:'Кралицата на Бизнес Идеите',items:[['🐱','Канис','img/stk/magi-kanis.webp'],['💸','Пари','img/stk/magi-pari.webp'],['🍕','Храна','img/stk/magi-hrana.webp'],['🎤','Lil Pump','img/stk/magi-lilpump.webp'],['💕','Ники','img/stk/magi-niki.webp'],['🎧','Техно','img/stk/magi-techno.webp']],
+  say:['Оф, инервих се!','Канисееее!','Бааа, писна ми!','Искам да пия коктейли!'],drop:['трябва да се случва'],vo:[['коктейл','audio/magi-v4.mp3'],['инерв','audio/magi-v1.mp3'],['изнерв','audio/magi-v1.mp3'],['канис','audio/magi-v2.mp3'],['писна','audio/magi-v3.mp3']],stats:[['Домати',5],['Пари',10],['Идеи за татуси',85]],power:'Да изхарчи всичките си пари за 2 часа',weak:'Не може да се събуди от НИЩО'},
+ {name:'Цвети',song:'audio/tsveti-song.mp3',head:'img/tsveti4.webp',hs:'width:123.81%;left:-11.9%;top:-7.03%',anim:'selfie',top:'dress',tc:'#d1123f',ta:'#ff8cc6',bot:'none',bc:'',belt:'',shoe:'heels',sc:'#d1123f',mel:[79,83,86,83,81,79,76,79],
+  title:'Кралицата на makeup-a',items:[['⚡','Хари Потър фен'],['🩺','Медицинска униформа','img/stk/tsveti-med.webp'],['💍','Годежен пръстен','img/stk/tsveti-ring.webp'],['👓','Очила','img/stk/tsveti-glasses.webp'],['🐶','Локи и Шелби','img/stk/tsveti-dogs.webp'],['👡','Кроксове','img/stk/tsveti-crocs.webp'],['💄','Гримове','img/stk/tsveti-makeup.webp']],
+  say:['Ние е от значение!','Аз бях длъжна!','Оф, хораа!'],stats:[['Спи',15],['Вика по Шелби, защото ѝ досажда, докато говори по телефона',60],['В крак с модата',100]],power:'Кара гаджето да ѝ предложи брак след няколко месеца връзка',weak:'Не ѝ се прави нищо: „болна съм“'},
+ {name:'Влади',song:'audio/vladi-song2.mp3',head:'img/vladka.webp',hs:'width:123.81%;left:-11.9%;top:-7.03%',anim:'twerk',top:'corset',tc:'#ff8cc6',ta:'#ffffff',bot:'flare',bc:'#1c1418',belt:'#ff2e93',shoe:'platform',sc:'#ff2e93',mel:[69,72,76,72,74,72,69,67],
+  title:'Кралицата на закъсненията',items:[['🪮','Четка за коса','img/stk/vladi-brush.webp'],['🚬','Свити цигари','img/stk/vladi-cig.webp'],['🛁','Вана','img/stk/vladi-bath.webp'],['🍖','Свински ребра','img/stk/vladi-ribs.webp'],['🍸','Еспресо мартини','img/stk/vladi-mart.webp'],['🐶','Рамзи','img/stk/vladi-dog.webp']],
+  say:['Е тва е супер тъпо!','Айде да ходим в бар Петък!','Първо ще вечерям с майка ми и после ще дойда!'],stats:[['Патладжан',0],['Мама мия',100],['Bulgarian trolls',-20]],power:'Готвене',weak:'Трудно приема чуждо мнение за правилно'}
+];
+
+/* colour helper: a>0 lighten, a<0 darken */
+function sh(hex,a){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=a<0?0:255,t=Math.abs(a);r=Math.round(r+(f-r)*t);g=Math.round(g+(f-g)*t);b=Math.round(b+(f-b)*t);return'#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}
+const grad=(id,c)=>`<linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${sh(c,-.25)}"/><stop offset=".45" stop-color="${sh(c,.12)}"/><stop offset="1" stop-color="${sh(c,-.3)}"/></linearGradient>`;
+let UID=0;
+/* body, viewBox 0 0 100 220, neck top at 50,0 */
+function body(o){const u='b'+(UID++),S=`url(#s${u})`,T=`url(#t${u})`,B=`url(#p${u})`,F=`url(#f${u})`;
+ const defs=`<defs>${grad('s'+u,SKIN)}${grad('t'+u,o.tc)}${o.bc?grad('p'+u,o.bc):''}<linearGradient id="f${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sh(o.sc,.45)}"/><stop offset=".5" stop-color="${o.sc}"/><stop offset="1" stop-color="${sh(o.sc,-.35)}"/></linearGradient></defs>`;
+ const legs=`<path d="M34 84Q32 112 38 140Q39.5 165 42 197L47.5 197Q47.5 166 48.5 142Q50.5 116 50 92Z" fill="${S}"/><path d="M66 84Q68 112 62 140Q60.5 165 58 197L52.5 197Q52.5 166 51.5 142Q49.5 116 50 92Z" fill="${S}"/><path d="M37 104Q38 128 41.5 146M60 104Q60 128 57 146" stroke="#fff" stroke-opacity=".28" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+ const sole=c=>`<rect x="38.5" y="209" width="11.5" height="6" rx="2" fill="${sh(c,-.45)}"/><rect x="50" y="209" width="11.5" height="6" rx="2" fill="${sh(c,-.45)}"/>`;
+ let shoes='';
+ if(o.shoe==='platform')shoes=`<path d="M40 193Q44.5 190.5 49 193L49.5 210L39 210Z" fill="${F}"/><path d="M60 193Q55.5 190.5 51 193L50.5 210L61 210Z" fill="${F}"/>`+sole(o.sc);
+ if(o.shoe==='boots')shoes=`<path d="M37.5 150Q43 147 48.5 150L48 197L49.5 210L38.5 210L39 197Z" fill="${F}"/><path d="M62.5 150Q57 147 51.5 150L52 197L50.5 210L61.5 210L61 197Z" fill="${F}"/>`+sole(o.sc);
+ if(o.shoe==='heels')shoes=`<path d="M41.5 194L47.5 194L46.5 212L43 212Z" fill="${F}"/><path d="M58.5 194L52.5 194L53.5 212L57 212Z" fill="${F}"/><path d="M41.5 191h6M52.5 191h6" stroke="${o.sc}" stroke-width="1.6"/>`;
+ const torso=`<path d="M45 0L55 0L56.5 13L43.5 13Z" fill="${S}"/><path d="M44 11Q50 15 56 11L68 16Q73 18 71.5 25L67 40Q66 52 61.5 62Q60.5 71 66 82L66.5 92L33.5 92L34 82Q39.5 71 38.5 62Q34 52 33 40L28.5 25Q27 18 32 16Z" fill="${S}"/><path d="M40 17Q45 19 49 18M60 17Q55 19 51 18" stroke="${sh(SKIN,-.35)}" stroke-opacity=".5" stroke-width=".8" fill="none"/><circle cx="50" cy="66" r=".9" fill="${sh(SKIN,-.45)}"/>`;
+ let bottom='';
+ if(o.bot==='flare'||o.bot==='cargo'){bottom=`<path d="M37.5 70Q50 74 62.5 70L66 82Q68 112 62.5 140Q65 172 72 206Q62 209 53 206Q52.5 170 51.5 142Q50.5 118 50 96Q49.5 118 48.5 142Q47.5 170 47 206Q38 209 28 206Q35 172 37.5 140Q32 112 34 82Z" fill="${B}"/><path d="M41 79Q41 150 33 204M59 79Q59 150 67 204" stroke="${sh(o.bc,-.4)}" stroke-width=".8" fill="none" opacity=".7"/><path d="M37.5 70Q50 74 62.5 70L63.4 75Q50 79 36.6 75Z" fill="${o.belt}"/><rect x="47.5" y="72.5" width="5" height="4" rx="1" fill="#ffd84d"/>`;
+  if(o.bot==='cargo')bottom+=`<rect x="31.5" y="118" width="7" height="12" rx="1.5" fill="${sh(o.bc,-.18)}"/><rect x="61.5" y="118" width="7" height="12" rx="1.5" fill="${sh(o.bc,-.18)}"/>`;}
+ if(o.bot==='mini')bottom=`<path d="M37 69Q50 73 63 69L70 101Q50 107 30 101Z" fill="${B}"/><path d="M42 74 39 103M50 75V106M58 74 61 103" stroke="${sh(o.bc,-.3)}" stroke-width=".8" opacity=".6"/><path d="M37 69Q50 73 63 69L63.6 73Q50 77 36.4 73Z" fill="${o.belt}"/>`;
+ let top='';
+ if(o.top==='tank')top=`<path d="M36.5 20L39.5 17.5L42 26Q50 31 58 26L60.5 17.5L63.5 20L67 40Q66 48 63 55Q50 58 37 55Q34 48 33 40Z" fill="${T}"/><path d="M50 47C44 42 45 36.5 50 39.5C55 36.5 56 42 50 47Z" fill="${o.ta}"/>`;
+ if(o.top==='tube')top=`<path d="M33 31Q50 35 67 31L67 40Q66 48 63 55Q50 58 37 55Q34 48 33 40Z" fill="${T}"/><path d="M34 33Q50 37 66 33" stroke="${o.ta}" stroke-width="1.4" fill="none"/>`;
+ if(o.top==='corset')top=`<path d="M33 31Q41.5 25 50 31Q58.5 25 67 31L66 42Q64 54 61.5 63Q50 66 38.5 63Q36 54 34 42Z" fill="${T}"/><path d="M47 34 53 38 47 42 53 46 47 50 53 54 47 58 53 62" stroke="${o.ta}" stroke-width="1" fill="none"/><path d="M40 33Q42 48 42 62M60 33Q58 48 58 62" stroke="${sh(o.tc,-.3)}" stroke-width=".8" fill="none"/>`;
+ if(o.top==='dress')top=`<path d="M38 23 40 14M62 23 60 14" stroke="${o.tc}" stroke-width="1.4"/><path d="M36 23Q50 29 64 23L67 40Q66 52 61.5 62Q60.5 71 66 82L70 108Q50 114 30 108L34 82Q39.5 71 38.5 62Q34 52 33 40Z" fill="${T}"/><path d="M44 30Q41 60 43 104M56 30Q58 60 57 104" stroke="#fff" stroke-opacity=".3" stroke-width="1.4" fill="none"/>`;
+ const glove=(x,y)=>`<g class="glove"><circle cx="${x}" cy="${y}" r="7.5" fill="#e0134f"/><circle cx="${x-2.5}" cy="${y-2.5}" r="2.2" fill="#fff" opacity=".6"/></g>`;
+ const armL=`<g class="armL"><path d="M31 18Q22 32 21.5 45Q22 52 35.5 63.5" stroke="${S}" stroke-width="7.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="37" cy="64.5" rx="3.6" ry="4.6" fill="${S}"/>${glove(37,64.5)}</g>`;
+ const armR=`<g class="armR"><path d="M69 18Q75 35 75.5 52Q75 68 73 84" stroke="${S}" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="73" cy="88" rx="3.4" ry="5" fill="${S}"/><rect class="phone" x="69" y="86" width="8" height="13" rx="1.6" fill="#2a0018" stroke="#ff8cc6" stroke-width=".8"/>${glove(73,89)}</g>`;
+ return defs+legs+shoes+torso+bottom+top+armL+armR;
+}
+function girl(o,i,tag='button',extra=''){
+ const at=tag==='button'?` type="button" data-i="${i}" aria-label="${o.name}"`:'';
+ return`<${tag} class="g ${o.anim} ${extra}" data-n="${o.name}" style="--d:${i*.25}s"${at}><span class="beam"></span><span class="ped"></span><span class="fig"><svg class="body" viewBox="0 0 100 220" aria-hidden="true">${body(o)}</svg><img class="head${!o.head&&o.autoHead?' auto':''}" src="${o.head||o.autoUrl||HEAD}" alt=""${o.hs?` style="${o.hs}"`:''}><span class="bub"></span><span class="fx">${o.anim==='kiss'?'♥':''}</span></span>${/\bstar\b/.test(extra)?'<span class="crown" aria-hidden="true">👑</span>':''}<span class="nm">${o.name}</span></${tag}>`;
+}
+const chromeText=t=>[...t].map((ch,i)=>ch===' '?' ':`<span style="animation-delay:${i*.08}s">${ch}</span>`).join('');
+$('#ttl').innerHTML=chromeText("Ivana's Party");
+$('#fTitle').innerHTML=chromeText('Happy Birthday, Ivana!');
+
+/* ---------- sound ---------- */
+let AC=null,muted=false,loop=null,mus=null,NB=null;
+function ac(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+const hz=n=>440*2**((n-69)/12);
+function tone(f,d,type='square',vol=.04,when=0){if(muted)return;const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+when;o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+function slide(f1,f2,d,type='sine',vol=.08,when=0){if(muted)return;const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+when;o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+function noise(d,vol,type,f1,f2,when=0){if(muted)return;const a=ac();if(!a)return;try{if(!NB){NB=a.createBuffer(1,a.sampleRate*1.5,a.sampleRate);const c=NB.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
+ const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime+when;s.buffer=NB;fl.type=type;fl.frequency.setValueAtTime(f1,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(a.destination);s.start(t);s.stop(t+d+.05)}catch(e){}}
+const SFX={
+ ok:()=>[72,76,79,84].forEach((n,i)=>tone(hz(n),.14,'square',.05,i*.07)),
+ bad:()=>[64,60,55].forEach((n,i)=>tone(hz(n),.2,'sawtooth',.045,i*.13)),
+ punch:()=>{noise(.16,.6,'lowpass',1400,200);slide(200,55,.18,'sine',.35)},
+ trip:()=>{slide(1000,160,.55,'triangle',.09);noise(.25,.5,'lowpass',500,80,.55)},
+ whoosh:()=>noise(.4,.2,'bandpass',500,3000),
+ splat:()=>{noise(.35,.6,'lowpass',2600,250);slide(320,70,.25,'sine',.25)},
+ cheer:()=>{for(let i=0;i<7;i++)noise(.6,.14,'bandpass',1500+Math.random()*1200,null,i*.11)},
+ boo:()=>{slide(150,95,1.1,'sawtooth',.06);slide(158,100,1.1,'sawtooth',.05,.05)},
+ kick:()=>slide(150,40,.16,'sine',.3),
+ hat:()=>noise(.04,.08,'highpass',7000)
+};
+function song(mel){stopSong();if(muted)return;let k=0;loop=setInterval(()=>{const n=mel[k%mel.length];tone(hz(n),.18,'square',.03);if(k%4===0)tone(hz(n-24),.5,'triangle',.06);k++},190)}
+function stopSong(){clearInterval(loop);loop=null;try{AUD.pause()}catch(e){}}
+let BG=null,BGG=null;const BGV=.1;
+function bgInit(){const c=ac();if(!BG){BG=new Audio();BG.loop=true;BG.preload='auto';if(c){try{const n=c.createMediaElementSource(BG);BGG=c.createGain();BGG.gain.value=BGV;n.connect(BGG);BGG.connect(c.destination)}catch(e){BGG=null}}}return true}
+function bgVol(v){try{if(BGG&&AC)BGG.gain.setTargetAtTime(v,AC.currentTime,.06);else if(BG)BG.volume=v}catch(e){}}
+function duck(ms){if(!BG||BG.paused)return;bgVol(.03);clearTimeout(duck.t);duck.t=setTimeout(()=>bgVol(BGV),ms)}
+function music(p,song){stopMusic();if(muted)return;if(song&&bgInit()){try{if(!BG.src.endsWith(song))BG.src=song;BG.currentTime=0;bgVol(BGV);BG.play().catch(()=>chip(p))}catch(e){chip(p)}return}chip(p)}
+function chip(p){if(!p||muted)return;let k=0;mus=setInterval(()=>{const m=p.mel[k%p.mel.length];if(m)tone(hz(m),p.len,'square',.02);
+ if(k%2===0){const b=p.bass[(k>>1)%p.bass.length];if(b)tone(hz(b),p.len*1.8,'triangle',.05)}if(p.kick&&k%4===0)SFX.kick();if(p.hat&&k%2===1)SFX.hat();k++},p.step)}
+function stopMusic(){clearInterval(mus);mus=null;try{if(BG)BG.pause()}catch(e){}}
+const blip=n=>[0,4,7].forEach((d,i)=>tone(hz(n+d),.12,'square',.04,i*.06));
+const HB=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,2]];
+function birthday(){let t=0;HB.forEach(([n,d])=>{tone(hz(n+12),d*.36,'square',.035,t);tone(hz(n),d*.36,'triangle',.06,t);if(d>=1)SFX.kick();t+=d*.38})}
+$('#mute').addEventListener('click',e=>{muted=!muted;if(muted){stopSong();stopMusic()}else if(!$('#game').hidden&&LV[lvl])music(LV[lvl].pat,G[LV[lvl].f].song);e.currentTarget.textContent=muted?'Звук: изкл.':'Звук: вкл.';e.currentTarget.setAttribute('aria-pressed',String(muted))});
+
+/* ---------- live data from the tracker (same artifact database) ---------- */
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMEOF={geri:'Гери',magi:'Маги',tsveti:'Цвети',vladka:'Влади',ivana:'Ивана'};
+const TARGET={geri:'Маги',magi:'Влади',tsveti:'Гери',vladka:'Цвети'};
+const DEF=JSON.parse(JSON.stringify(G));
+let live={},LDB=null,LIDEAS=[],LFILES=[],LPICKS={};const urlCache={};
+const okK=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(v);
+async function chunkUrl(f){if(urlCache[f.k])return urlCache[f.k];
+ if(okK(f.asset))return urlCache[f.k]='/_blob/'+f.asset;
+ const n=Math.min(Number(f.chunks)||0,40);let s='';
+ for(let i=0;i<n;i++){const d=await LDB.doc(`chunks/${f.k}_${i}`).get();const v=d.exists?d.data():null;s+=v&&typeof v.d==='string'?v.d:''}
+ const bin=atob(s),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+ return urlCache[f.k]=URL.createObjectURL(new Blob([a],{type:String(f.type||'application/octet-stream')}))}
+function where(item){const p=String(item||'').split('-');
+ if(p[0]==='ivana')return{girl:'Ивана',key:p[1]==='stats'?'stats':p[1]};
+ if(p[0]==='final')return{girl:'*',key:p[1]};
+ if(p[1]==='s')return{girl:NAMEOF[p[0]],key:p[2]};
+ if(p[1]==='f')return{girl:TARGET[p[0]],key:p[2]};return null}
+const norm=t=>String(t||'').trim().toLowerCase();
+function packFor(o){const L=(live[o.name]&&live[o.name].packImg)||[],T=o.items.some(it=>it[2])?[]:((live[o.name]&&live[o.name].packTxt)||[]);
+ const out=L.map(x=>{const m=o.items.find(it=>it[2]&&norm(it[1])===norm(x.label));return m?['',m[1],m[2]]:['',x.label||'',x.url]});
+ o.items.forEach(it=>{if((it[2]||o.items.some(z=>z[2]))&&!out.some(x=>norm(x[1])===norm(it[1])))out.push(it)});
+ T.forEach(t=>{if(!out.some(x=>norm(x[1])===norm(t)))out.push(['✨',t,''])});
+ if(!out.length)return o.items;return out}
+function moveToAnim(t){t=norm(t);if(!t)return null;
+ if(/shake|дупе|тверк|twerk/.test(t))return'twerk';if(/дъвк|балон/.test(t))return'gum';if(/кос/.test(t))return'twirl';if(/селфи|сним/.test(t))return'selfie';if(/целув|прегръд/.test(t))return'kiss';
+ if(/ръце|ръка|маха/.test(t))return'handsup';if(/танц|скача|подскач/.test(t))return'updance';if(/кръст|бедр|клати/.test(t))return'sway';return null}
+function parseQ(t){const p=String(t).split(/\s*[|\/]\s*/).map(x=>x.trim()).filter(Boolean);if(p.length<3)return null;
+ return[p[0],[p[1],p[2],p[3]||'Не знам 🤷']]}
+let HITS_DEF=null;
+function applyLive(){
+ const SINGLE=/-(nick|move|song)$/;const pickOK=(item,x)=>!SINGLE.test(item)||!LPICKS[item]||LPICKS[item]===x.k;
+ const by={};const add=(g,key,kind,val)=>{if(!g)return;const o=(by[g]=by[g]||{});((o[kind]=o[kind]||{})[key]=o[kind][key]||[]).push(val)};
+ LIDEAS.filter(x=>x&&x.item&&typeof x.t==='string').sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(x=>{if(!pickOK(x.item,x))return;const w=where(x.item);if(w)add(w.girl,w.key,'t',x.t.trim())});
+ LFILES.filter(f=>f&&f.item&&okK(f.k)).sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(f=>{const w=where(f.item);if(w)add(w.girl,w.key,'f',f)});
+ const nl={};
+ G.forEach((o,i)=>{const d=DEF[i],B=by[o.name]||{},T=B.t||{},F=B.f||{};
+  ['autoHead','autoUrl','songF','songStart','voiceF'].forEach(k=>delete o[k]);Object.assign(o,JSON.parse(JSON.stringify(d)));
+  const L=nl[o.name]={packImg:[],packTxt:(T.pack||[]).filter(Boolean)};
+  if(T.nick&&T.nick.length)o.title=T.nick[T.nick.length-1];
+  if(T.phrases&&T.phrases.length){const nn=t=>norm(t).replace(/[^\p{L}\p{N}]+/gu,'').replace(/(.)\1+/g,'$1'),lv=T.phrases.filter(x=>!(o.drop||[]).some(d=>norm(x).includes(d))).slice(0,8),ln=lv.map(nn);o.say=lv.concat((o.say||[]).filter(x=>{const n=nn(x);return !ln.some(l=>l.includes(n)||n.includes(l))}))}
+  const st=[];[...(T.stats||[])].forEach(t=>{const m=String(t).match(/^(.*?)[\s:–]*(-?\d{1,3})\s*%/);if(m&&m[1].trim())st.push([m[1].trim().replace(/[\s:\-–]+$/,''),Math.max(-100,Math.min(100,+m[2]))])});if(st.length)o.stats=st.slice(0,5);
+  [...(T.power||[]),...(T.stats||[])].forEach((t,k)=>{const m=String(t).match(/^\s*(суперсила|слабост)\s*[:\-–]?\s*(.+)$/i);if(m){if(/суперсила/i.test(m[1]))o.power=m[2];else o.weak=m[2]}else if(T.power&&T.power.includes(t)){if(k===0)o.power=t;else if(k===1)o.weak=t}});
+  if(T.move&&T.move.length){const a=moveToAnim(T.move[T.move.length-1]);if(a)o.anim=a}
+  const imgs=f=>String(f.type||'').startsWith('image/'),auds=f=>String(f.type||'').startsWith('audio/')||String(f.type||'').startsWith('video/');
+  L.packImg=(F.pack||[]).filter(imgs).map(f=>({label:String(f.label||''),f}));
+  if(!o.head){const ph=(F.photo||[]).filter(imgs);if(ph.length){o.autoHead=ph[ph.length-1]}}
+  o.voiceF=(o.name==='Ивана'?(F.phrases||[]):(F.voice||[])).filter(auds);
+  const sg=(F.song||[]).filter(auds);if(sg.length){o.songF=sg[sg.length-1];const tt=(T.song||[]).join(' ');const m=tt.match(/(\d{1,2}):(\d{2})/)||tt.match(/(\d{1,3})\s*(сек|s)?/);o.songStart=m?(m[2]&&/^\d+$/.test(m[2])?(+m[1])*60+(+m[2]):+m[1]):0}
+  const q=(T.quiz||[]).map(parseQ).filter(Boolean);if(q.length){const lv=LV.find(l=>l.q&&l.f===i);if(lv){if(!lv.q0)lv.q0=lv.q;lv.q=q.slice(0,5)}}
+  else{const lv=LV.find(l=>l.q0&&l.f===i);if(lv)lv.q=lv.q0}
+ });
+ const fin=by['*']||{};if(!HITS_DEF)HITS_DEF=HITS.slice();const bt=((fin.t||{}).boss||[]).flatMap(t=>String(t).split(/\n|;/)).map(x=>x.trim()).filter(Boolean);
+ HITS.splice(0,HITS.length,...HITS_DEF);bt.slice(0,24).forEach((t,k)=>HITS[k]=t);
+ const hb=((fin.f||{}).hb||[]).filter(f=>/^(audio|video)\//.test(String(f.type||'')));HBF=hb.length?hb[hb.length-1]:null;
+ live=nl;
+ Promise.all(Object.values(nl).flatMap(L=>L.packImg.map(async x=>{try{x.url=await chunkUrl(x.f)}catch(e){}}))).then(()=>{});
+ G.forEach(o=>{if(o.autoHead)chunkUrl(o.autoHead).then(u=>{o.autoUrl=u;document.querySelectorAll(`.g[data-n="${o.name}"] .head`).forEach(h=>{h.src=u})}).catch(()=>{})});
+ if(typeof rerender==='function')rerender();
+}
+let HBF=null,AUD=new Audio();AUD.preload='auto';
+const SX={o:new Audio('audio/sfx-of.mp3')};SX.o.preload='auto';
+function sfx(k){if(muted)return;duck(700);try{const a=SX[k].cloneNode();a.play().catch(()=>{})}catch(e){}}
+async function playFile(f,start=0){try{const u=await chunkUrl(f);if(muted)return;AUD.pause();AUD.src=u;AUD.currentTime=start||0;await AUD.play()}catch(e){}}
+function playGirl(o){stopSong();if(o.songF&&LDB){playFile(o.songF,o.songStart||0)}else if(o.song&&!muted){try{AUD.pause();AUD.src=o.song;AUD.currentTime=0;AUD.play().catch(()=>song(o.mel))}catch(e){song(o.mel)}}else song(o.mel)}
+(async()=>{const c=window.claude;try{LDB=c&&c.use?await c.use('db'):null}catch(e){}if(!LDB)return;
+ try{
+  LDB.collection('ideas').onSnapshot(s=>{LIDEAS=s.docs.map(d=>d.data());applyLive()},()=>{});
+  LDB.collection('files').onSnapshot(s=>{LFILES=s.docs.map(d=>d.data());applyLive()},()=>{});
+  LDB.collection('picks').onSnapshot(s=>{const p={};s.docs.forEach(d=>{const v=d.data();if(v&&v.item)p[v.item]=v.k});LPICKS=p;applyLive()},()=>{});
+ }catch(e){}
+})();
+
+/* ---------- main stage ---------- */
+const hero=$('#hero'),lu=$('#lineup');
+const ORDER=[1,2,0,3,4];
+function rerender(){if(litI>=0)return;lu.innerHTML=ORDER.map(i=>girl(G[i],i,'button',i===0?'star':'')).join('')}
+lu.innerHTML=ORDER.map(i=>girl(G[i],i,'button',i===0?'star':'')).join('');
+let litI=-1,ptr='mouse';
+function light(i){litI=i;lu.querySelectorAll('.g').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));lu.classList.toggle('lit',i>=0);hero.classList.toggle('lit',i>=0);if(i>=0)playGirl(G[i]);else stopSong()}
+lu.addEventListener('pointerdown',e=>{ptr=e.pointerType});
+lu.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.g');if(b&&+b.dataset.i!==litI)light(+b.dataset.i)});
+lu.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')light(-1)});
+lu.addEventListener('click',e=>{const b=e.target.closest('.g');if(!b)return;const i=+b.dataset.i;ac();
+ if(ptr!=='mouse'&&litI!==i){light(i);return}openSolo(i)});
+const lockScroll=on=>{document.body.style.overflow=on?'hidden':''};
+
+/* ---------- solo stage ---------- */
+const solo=$('#solo'),soloIn=$('#soloIn');
+const BOX=`<svg viewBox="0 0 150 140" aria-hidden="true"><rect x="20" y="62" width="110" height="74" rx="8" fill="#ff2e93"/><rect x="68" y="62" width="14" height="74" fill="#fff"/><g id="lid"><rect x="12" y="42" width="126" height="24" rx="6" fill="#ff6fb5"/><rect x="68" y="42" width="14" height="24" fill="#fff"/><path d="M75 42Q52 14 50 34Q52 44 75 42ZM75 42Q98 14 100 34Q98 44 75 42Z" fill="#fff" stroke="#ff8cc6" stroke-width="2"/></g></svg>`;
+let sayK=0;
+function openSolo(i){const o=G[i];light(-1);playGirl(o);sayK=0;
+ soloIn.innerHTML=`<div class="board"><h2>${o.name}</h2><p class="tt">${o.title}</p><div style="display:grid;gap:6px">${o.stats.map(([l,v])=>`<div class="bar"><span>${l}</span><i><b style="width:0" data-w="${Math.max(0,v)}"></b></i><span>${v}%</span></div>`).join('')}</div><div class="pw"><div><b>Суперсила</b><br>${o.power}</div><div><b>Слабост</b><br>${o.weak}</div></div></div>
+<div class="soloRow"><div class="soloGirl">${girl(o,i,'div')}<div class="say" id="say" aria-live="polite"></div></div><div class="giftZone"><div class="stks" id="stks"></div><button class="gift" id="gift" type="button">${BOX}<span>Отвори кутията</span></button></div></div>
+<p class="note" style="color:#fff">Посочи момичето, за да чуеш фраза. Цъкни стикер, за да подскочи.</p>`;
+ soloIn.querySelector('.soloGirl .nm').remove();
+ solo.hidden=false;lockScroll(true);$('#back').focus();
+ requestAnimationFrame(()=>soloIn.querySelectorAll('.bar b').forEach(b=>b.style.width=b.dataset.w+'%'));
+ const sg=soloIn.querySelector('.soloGirl .g'),say=$('#say');
+ const speak=()=>{const k=sayK++,tx=o.say[k%o.say.length];say.textContent=tx;say.classList.add('show');const vk=(o.vo||[]).find(([w])=>norm(tx).includes(w));let ms=1800;if(vk){ms=2600;if(!muted){stopSong();try{AUD.pause();AUD.src=vk[1];AUD.currentTime=0;AUD.play().catch(()=>{})}catch(e){}}}else if(o.voiceF&&o.voiceF.length&&LDB){stopSong();playFile(o.voiceF[k%o.voiceF.length])}else blip(o.mel[0]);clearTimeout(say._t);say._t=setTimeout(()=>say.classList.remove('show'),ms)};
+ sg.addEventListener('pointerenter',speak);sg.addEventListener('click',speak);
+ const gift=$('#gift');gift.addEventListener('click',()=>{if(gift.classList.contains('opened'))return;gift.classList.add('shake');
+  setTimeout(()=>{gift.classList.add('opened');gift.querySelector('span').textContent='Starter Pack';[72,76,79,84,88].forEach((n,k)=>tone(hz(n),.18,'square',.05,k*.07));
+   const SL=[[20,12],[50,6],[80,12],[17,38],[50,32],[83,38],[28,60],[72,60]],st=$('#stks');
+   st.innerHTML=packFor(o).slice(0,8).map(([e,t,img],k)=>{const[x,y]=SL[k];return`<figure class="stk" style="--x:${x}%;--y:${y}%;--r:${(k%2?1:-1)*(3+k*2%7)}deg;--dl:${k*.12}s"><span class="sti${img?(String(img).startsWith('img/')?' cut':' ph'):''}">${img?`<img src="${img}" alt="">`:`<span class="emo">${e}</span>`}</span><figcaption>${esc(t)}</figcaption></figure>`}).join('');
+   st.onclick=ev=>{const f=ev.target.closest('.stk');if(!f)return;f.classList.remove('wig');void f.offsetWidth;f.classList.add('wig');blip(o.mel[0]+5)}},750)})}
+function closeSolo(){solo.hidden=true;soloIn.innerHTML='';lockScroll(false);stopSong()}
+$('#back').addEventListener('click',closeSolo);
+
+/* ---------- game ---------- */
+const LV=[
+ {type:'ring',f:4,name:'Ниво 1 · Ринг',boom:['POW!','БАМ!','ДЖАФ!'],pat:{step:140,len:.12,kick:1,mel:[64,0,64,67,0,64,62,0,60,0,60,64,0,62,59,0],bass:[40,40,43,43,38,38,36,36]},
+  q:[['Колко си пада Ивана по черни?',['69%','5%','20%']],['Колко пъти ще изпсува Ивана, докато кара?',['58 псувни на минута','Нито веднъж','2 пъти през целия път']],['Колко пъти ще те помоли Ивана да ѝ купиш форнети, докато е на фризьор?',['Всеки път','Не се случва','Веднъж в годината']]]},
+ {type:'race',f:3,name:'Ниво 2 · Състезание',boom:['ОПА!','ЛЕЛЕ!','БУХ!'],pat:{step:105,len:.09,hat:1,mel:[72,76,79,76,72,76,79,84,81,77,72,77,79,74,71,74],bass:[48,52,55,52,53,57,55,50]},
+  q:[['Какво прави Ивана първо сутрин?',['Проверява Instagram','Гимнастика','Медитира']],['Колко време се приготвя Ивана за излизане?',['Още се приготвя','10 минути','Час']],['Кой е любимият цвят на Ивана?',['Розов','Бежов','Сив']]]},
+ {type:'catch',f:2,goal:12,name:'Ниво 3 · Хвани покупките',pat:{step:120,len:.1,hat:1,mel:[79,0,76,79,81,0,79,76,74,0,76,79,76,0,72,0],bass:[52,55,57,55]}},
+ {type:'persuade',f:1,name:'Ниво 4 · Убеди ме: Малдивите',boom:['💸','🌴'],pat:{step:140,len:.12,hat:1,mel:[76,0,79,81,0,79,76,0,74,76,0,74,72,0,0,0],bass:[45,52,50,52]},
+  q:[['Какво казва Ивана, когато някой каже „нямам пари за Малдивите“?',['„Ама това е най-евтината цена за сезона!“','„Добре, разбирам“','„Няма проблем“']],['Какво прави Ивана, след като ѝ кажеш „не мога“?',['Вече прави план за пътуването','Оставя те на мира','Обижда се и мълчи']],['Какво ти праща Ивана, за да те убеди?',['Снимки на къщата на водата','Сметката си за тока','Нищо, чака да решиш сама']]]},
+ {type:'boss',f:0,name:'Финален бос · 25',pat:{step:115,len:.1,kick:1,hat:1,mel:[57,60,64,60,57,60,65,64,62,59,62,65,64,0,64,0],bass:[33,33,36,36,31,31,28,28]}}
+];
+const game=$('#game'),arena=$('#arena'),qp=$('#qp');
+let lvl=0,qi=0,sI=0,sF=0,total=0,busy=false,ftL,ftR,posL=4,posR=4,run=0;
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function fighter(i,side,boxer){const mir=side==='R';
+ const el=document.createElement('div');el.className='ft';el.style.setProperty('--dir',mir?-1:1);el.style.setProperty('--f',mir?-1:1);
+ el.innerHTML=`<div class="act"><div class="flip">${girl(G[i],i,'div',boxer?'boxer':'')}</div></div><span class="tag">${G[i].name}</span>`;arena.appendChild(el);return el}
+const act=f=>f.querySelector('.act'),gEl=f=>f.querySelector('.g');
+function pulse(el,cls,ms){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),ms)}
+function center(f,fy=.4){const a=arena.getBoundingClientRect(),r=f.getBoundingClientRect();return[r.left-a.left+r.width/2,r.top-a.top+r.height*fy]}
+function boom(txt,[x,y],cls=''){const b=document.createElement('div');b.className='boom '+cls;b.textContent=txt;b.style.left=x+'px';b.style.top=y+'px';arena.appendChild(b);setTimeout(()=>b.remove(),950)}
+let mic=null,persuadeRes=100;
+function placeMic(f){const a=arena.getBoundingClientRect(),r=f.getBoundingClientRect(),dir=f===ftL?1:-1;
+ const x=r.left-a.left+r.width/2+dir*r.width*.32,y=r.top-a.top+r.height*.27;mic.style.transform=`translate(${x}px,${y}px)`}
+function startGame(){ac();stopSong();light(-1);lvl=0;total=0;game.hidden=false;lockScroll(true);startLevel()}
+function startLevel(){run++;const L=LV[lvl];qi=0;sI=0;sF=0;posL=4;posR=4;busy=false;
+ arena.className='arena '+(L.type==='boss'?'bossar':L.type);arena.innerHTML=L.type==='race'?'<div class="finish"></div>':L.type==='catch'?'<div class="balc"></div>':'';
+ arena.onpointermove=arena.onpointerdown=arena.onkeydown=null;arena.removeAttribute('tabindex');
+ $('#lvName').textContent=L.name;music(L.pat,G[L.f].song);
+ if(L.type==='catch')return startCatch(L);
+ if(L.type==='boss')return startBoss(L);
+ ftL=fighter(0,'L',L.type==='ring');ftR=fighter(L.f,L.type==='race'?'L':'R',L.type==='ring');
+ if(L.type==='race'){ftL.style.bottom='30%';ftL.style.zIndex=1;ftR.style.bottom='4%';ftL.style.left=posL+'%';ftR.style.left=posR+'%'}
+ else{ftL.style.left='12%';ftR.style.left='58%'}
+ if(L.type==='persuade'){const P='<svg viewBox="0 0 80 120" aria-hidden="true"><path d="M44 120Q40 80 46 40" stroke="#8a5a2b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M46 40Q20 30 4 46Q24 30 46 40ZM46 40Q66 22 78 38Q60 28 46 40ZM46 40Q40 14 22 8Q44 16 46 40ZM46 40Q62 10 76 10Q56 20 46 40ZM46 40Q30 50 20 72Q36 52 46 40Z" fill="#2fa84f" stroke="#1f7a37" stroke-width="2"/></svg>';
+  arena.insertAdjacentHTML('beforeend',`<div class="palm l">${P}</div><div class="palm r">${P}</div><div class="resist">${G[L.f].name}: „Нямам пари“ 💸<i><b id="rb"></b></i></div><div class="psay l" id="pl1">Малдиви? 🌴</div><div class="psay r" id="pr1">Нямам пари...</div>`);persuadeRes=100}
+ if(L.type==='karaoke'){mic=document.createElement('div');mic.className='mic';mic.innerHTML='<svg viewBox="0 0 20 50"><rect x="7" y="16" width="6" height="32" rx="3" fill="#1c1418"/><circle cx="10" cy="10" r="9" fill="#c9c9d6" stroke="#fff" stroke-width="2"/><path d="M3 7h14M2 11h16M3 15h14" stroke="#8a8a9a"/></svg>';arena.appendChild(mic);
+  requestAnimationFrame(()=>{const a=arena.getBoundingClientRect();mic.style.transform=`translate(${a.width/2-10}px,${a.height*.45}px)`})}
+ updScore();showQ()}
+const setScore=t=>{$('#score').textContent=t};
+function startCatch(L){const fr=fighter(L.f,'L');fr.classList.add('mini');fr.style.left='3%';fr.style.bottom='38%';act(fr).classList.add('oops');
+ const pl=fighter(0,'L');pl.classList.add('player');ftL=pl;ftR=fr;const my=run,GOOD=['🛍️','👠','💄','👜','💅','🎁'],fn=G[L.f].name;
+ let W=arena.clientWidth,H=arena.clientHeight,px=W/2,got=0,items=[],spawn=1,last=performance.now(),done=false;
+ const setX=x=>{W=arena.clientWidth;const h=pl.offsetWidth/2;px=Math.max(h,Math.min(W-h,x))};
+ const fromPtr=e=>{const r=arena.getBoundingClientRect();setX(e.clientX-r.left)};
+ arena.onpointermove=fromPtr;arena.onpointerdown=fromPtr;arena.tabIndex=0;
+ arena.onkeydown=e=>{if(e.key==='ArrowLeft'){setX(px-W*.08);e.preventDefault()}if(e.key==='ArrowRight'){setX(px+W*.08);e.preventDefault()}};
+ setScore(`Хванати: 0 / ${L.goal}`);
+ qp.innerHTML=`<p class="qn">Ниво с ${fn}</p><h3>${fn} изпусна покупките си! Хвани ${L.goal} неща, но пази се от сметките 🧾, те взимат 2.</h3><p class="note">Движи пръст или мишка по полето. С клавиатура: стрелките.</p>`;
+ arena.focus({preventScroll:true});
+ const step=t=>{if(my!==run||done)return;const dt=Math.min(.05,(t-last)/1000);last=t;W=arena.clientWidth;H=arena.clientHeight;
+  spawn-=dt;if(spawn<=0){spawn=.5+Math.random()*.4;const bad=Math.random()<.27,el=document.createElement('div');el.className='it';el.textContent=bad?'🧾':GOOD[Math.random()*GOOD.length|0];arena.appendChild(el);const sz=el.offsetWidth||30;
+   items.push({el,bad,s:sz,x:Math.random()*(W-sz),y:-sz,v:H*(.42+Math.random()*.3+got*.025)})}
+  const pw=pl.offsetWidth,ph=pw*2.71,top=H*.98-ph;pl.style.left=(px-pw/2)+'px';
+  for(const it of items){it.y+=it.v*dt;it.el.style.transform=`translate(${it.x}px,${it.y}px)`;const cx=it.x+it.s/2,cy=it.y+it.s/2;
+   if(!it.gone&&cy>top&&cy<top+ph*.45&&Math.abs(cx-px)<pw*.55){it.gone=true;it.el.remove();
+    if(it.bad){got=Math.max(0,got-2);sfx('o');pulse(act(pl),'hit',600);boom('СМЕТКА!',[cx,cy])}else{got++;boom('+1',[cx,cy])}
+    setScore(`Хванати: ${got} / ${L.goal}`);
+    if(got>=L.goal){done=true;items.forEach(i=>i.el.remove());arena.onpointermove=arena.onpointerdown=null;SFX.cheer();pulse(act(pl),'yay',1000);act(fr).classList.remove('oops');
+     qp.innerHTML=`<div class="res"><p class="big">Браво! Покупките са спасени!</p><p style="margin:0;font-weight:400">${fn} вече мисли какво още да купи.</p><button class="btn" id="nextLv" type="button">Следващо ниво →</button></div>`;$('#nextLv').focus({preventScroll:true});return}}
+   else if(!it.gone&&it.y>H){it.gone=true;it.el.remove()}}
+  items=items.filter(i=>!i.gone);requestAnimationFrame(step)};
+ requestAnimationFrame(step)}
+let HITS=['Бръчки!','Скоро 30!','Вече не си на 18!','Купонът ще те боли 3 дни!','Ставаш с охкане!','Гърбът ще те боли!','Лягаш си в 10!','Първият бял косъм!','Клубове? По-скоро сериали!','Колената ти пукат!','Махмурлук 2 дни!','Крем против бръчки!','Скоро ще казваш „тия младите“!','TikTok вече не е за теб!','Петък вечер: чай и одеяло!','Как се казваше тая песен?','Внимавай с кръста!','Без кафе не оцеляваш!','Очила за четене!','СКОРО 30!!!','Ау! Добре де...','Спри, моля те!','Добре, млада си!','Предавам се!','Ти си на 18 завинаги!'];
+const BOSS=`<svg viewBox="0 0 260 210" aria-hidden="true"><defs><linearGradient id="g25" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd1ea"/><stop offset=".55" stop-color="#ff4fa8"/><stop offset="1" stop-color="#ffd1ea"/></linearGradient></defs>
+<path d="M88 34 98 6 116 26 130 0 144 26 162 6 172 34Z" fill="#ffd84d" stroke="#b0105f" stroke-width="3" stroke-linejoin="round"/><circle cx="130" cy="18" r="5" fill="#ff2e93"/>
+<text x="130" y="186" text-anchor="middle" font-family="Shrikhand,Rubik,sans-serif" font-size="170" fill="url(#g25)" stroke="#b0105f" stroke-width="6" paint-order="stroke">25</text>
+<circle cx="92" cy="100" r="17" fill="#fff" stroke="#5a0638" stroke-width="3"/><circle cx="97" cy="104" r="7.5" fill="#2a0a1f"/><circle cx="168" cy="100" r="17" fill="#fff" stroke="#5a0638" stroke-width="3"/><circle cx="163" cy="104" r="7.5" fill="#2a0a1f"/>
+<path d="M70 74 110 88M190 74 150 88" stroke="#5a0638" stroke-width="8" stroke-linecap="round"/><path d="M106 150Q130 130 154 150" stroke="#5a0638" stroke-width="7" fill="#fff" stroke-linecap="round"/></svg>`;
+function startBoss(){const pl=fighter(0,'L',true);pl.style.left='6%';ftL=pl;ftR=null;let hp=25;const my=run;
+ const b=document.createElement('button');b.type='button';b.className='boss';b.setAttribute('aria-label','Удари боса');b.innerHTML=BOSS;arena.appendChild(b);
+ const say=document.createElement('div');say.className='bsay';say.setAttribute('aria-live','polite');say.textContent='Хаха! Вече си на 25!';arena.appendChild(say);
+ setScore('Бос: 25 / 25');
+ qp.innerHTML=`<p class="qn">Финален бос</p><h3>Голямото страшно 25 говори глупости! Победи го, за да спре! Удряй го 25 пъти.</h3><div class="hp"><b id="hpb"></b></div><p class="fb" id="fb">Цъкай по боса.</p>`;
+ b.focus({preventScroll:true});
+ b.onclick=()=>{if(hp<=0||my!==run)return;hp--;const g=gEl(pl);g.classList.add('punch');pulse(act(pl),'lunge',420);setTimeout(()=>g.classList.remove('punch'),420);
+  SFX.punch();pulse(b,'hit',300);const r=b.getBoundingClientRect(),a=arena.getBoundingClientRect();
+  boom(['БАМ!','ПАФ!','ДЖАФ!'][hp%3],[r.left-a.left+r.width*(.3+Math.random()*.4),r.top-a.top+r.height*(.4+Math.random()*.3)]);
+  say.textContent=HITS[24-hp];pulse(say,'pop',360);slide(hp>5?320:520,hp>5?180:300,.18,'square',.03);
+  $('#hpb').style.width=(hp/25*100)+'%';setScore(`Бос: ${hp} / 25`);$('#fb').textContent=`Удар ${25-hp} от 25`;
+  if(hp===0){b.classList.add('dead');SFX.cheer();[72,76,79,84,88,91].forEach((n,k)=>tone(hz(n),.18,'square',.05,k*.08));
+   setTimeout(()=>{if(my!==run)return;say.remove();pulse(act(pl),'yay',1000);qp.innerHTML=`<div class="res"><p class="big">K.O.! Ивана победи 25!</p><p style="margin:0;font-weight:400">Най-накрая спря да говори глупости. Време е за купон!</p><button class="btn" id="nextLv" type="button">Към финала</button></div>`;$('#nextLv').focus({preventScroll:true})},1400)}}}
+function updScore(){$('#score').textContent=`Ивана ${sI} : ${sF} ${G[LV[lvl].f].name}`}
+function showQ(){const L=LV[lvl],[q,ans]=L.q[qi];const opts=shuffle(ans.map((t,k)=>[t,k===0]));
+ qp.innerHTML=`<p class="qn">Въпрос ${qi+1} от ${L.q.length} · води ${G[L.f].name}</p><h3>${q}</h3><div class="ans">${opts.map(([t,ok])=>`<button type="button" data-ok="${ok?1:0}">${t}</button>`).join('')}</div><p class="fb" id="fb"></p>`;busy=false}
+qp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='nextLv'){lvl++;if(lvl<LV.length)startLevel();else finale();return}
+ if(busy||!b.dataset.ok)return;busy=true;const ok=b.dataset.ok==='1';
+ qp.querySelectorAll('.ans button').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ok')});if(!ok)b.classList.add('no');
+ if(ok){sI++;total++;SFX.ok()}else{sF++;SFX.bad()}updScore();
+ const fr=G[LV[lvl].f].name;$('#fb').textContent=ok?`Вярно! ${fr} го отнася!`:`Грешка! ${fr} си отмъщава!`;
+ const my=run;effect(ok);setTimeout(()=>{if(my!==run)return;qi++;if(qi<LV[lvl].q.length)showQ();else endLevel()},2000)});
+function effect(ok){const L=LV[lvl],sh=ok?ftL:ftR,tg=ok?ftR:ftL,word=L.boom[Math.random()*L.boom.length|0];
+ if(L.type==='ring'){const g=gEl(sh);g.classList.add('punch');pulse(act(sh),'lunge',520);
+  setTimeout(()=>{SFX.punch();pulse(act(tg),'hit',620);boom(word,center(tg,.25))},210);setTimeout(()=>g.classList.remove('punch'),520)}
+ if(L.type==='race'){if(ok){posL+=22;posR+=7}else{posR+=22;posL+=7}posL=Math.min(posL,72);posR=Math.min(posR,72);
+  arena.classList.add('go');act(ftL).classList.add('runb');act(ftR).classList.add('runb');ftL.style.left=posL+'%';ftR.style.left=posR+'%';
+  setTimeout(()=>{arena.classList.remove('go');act(ftL).classList.remove('runb');act(ftR).classList.remove('runb');SFX.trip();pulse(act(tg),'trip',1100);setTimeout(()=>boom(word,center(tg,.2)),250)},750)}
+ if(L.type==='cake'){const c=document.createElement('div');c.className='torta';arena.appendChild(c);SFX.whoosh();
+  const[x0,y0]=center(sh,.45),[x1,y1]=center(tg,.22),w=c.offsetWidth/2,h=c.offsetHeight/2;
+  const an=c.animate([{transform:`translate(${x0-w}px,${y0-h}px) rotate(0)`},{transform:`translate(${(x0+x1)/2-w}px,${Math.min(y0,y1)-90-h}px) rotate(200deg)`},{transform:`translate(${x1-w}px,${y1-h}px) rotate(360deg)`}],{duration:650,easing:'ease-in',fill:'forwards'});
+  an.onfinish=()=>{c.remove();SFX.splat();const s=document.createElement('span');s.className='splat';gEl(tg).querySelector('.fig').appendChild(s);pulse(act(tg),'hit',620);boom(word,center(tg,.15))}}
+ if(L.type==='persuade'){const fr=G[L.f].name,ARG=['Това е най-евтината цена за сезона!','Знаеш ли в каква къща ще спим?! На водата!','Ще си вземем алкохол от тук!','Пращам ти снимки на къщата!'],YES=['Хм... колко беше?','Ама... къща на водата?!','Добре де, ИДВАМ! 🧳'],NO=['Не, не, нямам пари!','Казах ти, не мога!','Мамо, помогни!'];
+  const l=$('#pl1'),r=$('#pr1');
+  if(ok){persuadeRes=Math.max(0,persuadeRes-34);l.textContent=ARG[qi%ARG.length];r.textContent=YES[Math.min(qi,YES.length-1)];pulse(act(ftL),'yay',1000);[88,93].forEach((n,k)=>tone(hz(n),.12,'square',.05,k*.1));boom('💸',center(ftR,.2))}
+  else{persuadeRes=Math.min(100,persuadeRes+12);l.textContent='Ама чакай малко...';r.textContent=NO[qi%NO.length];pulse(act(ftR),'yay',1000);pulse(act(ftL),'hit',600)}
+  $('#rb').style.width=persuadeRes+'%';pulse(l,'pop',360);pulse(r,'pop',360)}
+ if(L.type==='karaoke'){placeMic(sh);const gs=gEl(sh);gs.classList.add('sing');act(tg).classList.add('sad');act(sh).classList.remove('sad');gEl(tg).classList.remove('sing');
+  pulse(act(sh),'yay',1000);ok?SFX.cheer():SFX.boo();boom(ok?L.boom[0]:L.boom[1],center(sh,.08));
+  const[x,y]=center(sh,.2);for(let k=0;k<5;k++)setTimeout(()=>{const n=document.createElement('span');n.className='notef';n.textContent=k%2?'♪':'♫';n.style.left=x+'px';n.style.top=y+'px';n.style.setProperty('--nx',(Math.random()*80-40)+'px');arena.appendChild(n);tone(hz(72+k*2),.15,'square',.03);setTimeout(()=>n.remove(),1400)},k*180);
+  setTimeout(()=>{gs.classList.remove('sing');act(tg).classList.remove('sad')},1900)}}
+function endLevel(){const L=LV[lvl],fr=G[L.f].name,win=sI>sF,last=lvl===LV.length-1;
+ if(L.type==='persuade'){const l=$('#pl1'),r=$('#pr1');if(l){l.textContent=win?'Казах ти! 🌴':'Билетът вече е купен 😏';r.textContent=win?'Стягам куфара! 🧳':'...добре де, идвам 🙄'}
+  arena.insertAdjacentHTML('beforeend','<div class="plane"><b>✈️</b><span>Малдиви 2027 🌴</span></div>');SFX.whoosh();SFX.cheer();pulse(act(ftL),'yay',1000);pulse(act(ftR),'yay',1000);
+  qp.innerHTML=`<div class="res"><p class="big">${win?`Ивана убеди ${fr}! ${sI}:${sF}`:`${fr} устоя ${sF}:${sI}... или не?`}</p><p style="margin:0;font-weight:400">${win?`${fr} вече си стяга куфара. Малдиви, идваме!`:`${fr} каза „не мога“... но Ивана вече ѝ купи билет 😂`}</p><button class="btn" id="nextLv" type="button">${last?'Към финала':'Следващо ниво →'}</button></div>`;
+  $('#nextLv').focus({preventScroll:true});return}
+ if(win){pulse(act(ftL),'yay',1000);act(ftR).classList.add('sad');SFX.cheer()}else{pulse(act(ftR),'yay',1000);act(ftL).classList.add('sad');SFX.boo()}
+ qp.innerHTML=`<div class="res"><p class="big">${win?`Ивана печели ${sI}:${sF}!`:`${fr} печели ${sF}:${sI}...`}</p><p style="margin:0;font-weight:400">${win?`${fr} е официално победена. Рожденичката не се спира!`:'Но рожденичката продължава напред!'}</p><button class="btn" id="nextLv" type="button">${last?'Към финала':'Следващо ниво →'}</button></div>`;
+ $('#nextLv').focus({preventScroll:true})}
+function closeGame(){run++;game.hidden=true;arena.innerHTML='';stopMusic();lockScroll(false)}
+$('#playBtn').addEventListener('click',startGame);
+$('#gBack').addEventListener('click',closeGame);
+
+/* ---------- finale ---------- */
+const finov=$('#finov'),cv=$('#conf');let cRaf=0;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(){if(calm)return;cancelAnimationFrame(cRaf);cv.hidden=false;cv.width=innerWidth;cv.height=innerHeight;
+ const ctx=cv.getContext('2d'),C=['#ff2e93','#ffd84d','#ffffff','#ff8cc6','#e0134f','#c9a0ff','#3ec7c2'],W=cv.width,H=cv.height;
+ const mk=(x,y,vx,vy,fall)=>({x,y,vx,vy,fall,s:6+Math.random()*9,r:Math.random()*6,w:(Math.random()-.5)*9,c:C[Math.random()*C.length|0],round:Math.random()<.3});
+ const P=Array.from({length:Math.min(420,Math.round(W*H/2600))},()=>mk(Math.random()*W,-Math.random()*H*1.4,(Math.random()-.5)*50,80+Math.random()*180,1));
+ const burst=(x,dir)=>{for(let i=0;i<140;i++){const a=(-90+dir*(12+Math.random()*38))*Math.PI/180,sp=H*(.9+Math.random()*1.1);P.push(mk(x,H+10,Math.cos(a)*sp,Math.sin(a)*sp,0))}};
+ const t0=performance.now(),end=t0+16000,shots=[0,2600,5200,9000];let last=t0,shot=0;
+ const step=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;
+  while(shot<shots.length&&t-t0>=shots[shot]){burst(0,1);burst(W,-1);shot++}
+  ctx.clearRect(0,0,W,H);
+  for(const p of P){if(p.vy<260)p.vy+=520*dt;p.vx*=1-1.4*dt;p.x+=p.vx*dt+Math.sin(t/380+p.r)*24*dt;p.y+=p.vy*dt;p.r+=p.w*dt;
+   if(p.y>H+20&&p.fall&&t<end){p.y=-12;p.x=Math.random()*W;p.vy=80+Math.random()*160;p.vx=(Math.random()-.5)*50}
+   if(p.y>H+20)continue;
+   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;
+   if(p.round){ctx.beginPath();ctx.arc(0,0,p.s/2.6,0,7);ctx.fill()}else ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()}
+  if(t<end+5000)cRaf=requestAnimationFrame(step);else cv.hidden=true};
+ cRaf=requestAnimationFrame(step)}
+function finale(){closeGame();$('#frow').innerHTML=ORDER.map(i=>girl(G[i],i,'div','party on'+(i===0?' star':''))).join('');
+ $('#fScore').textContent=`Ивана позна ${total} от ${LV.reduce((n,l)=>n+(l.q?l.q.length:0),0)} въпроса и победи боса 25!`;finov.hidden=false;lockScroll(true);finov.scrollTop=0;confetti();hbSong()}
+function hbSong(){stopSong();if(muted)return;try{AUD.pause();AUD.src='audio/hb.mp3';AUD.currentTime=0;AUD.play().catch(()=>birthday())}catch(e){birthday()}}
+function closeFin(){stopSong();finov.hidden=true;$('#frow').innerHTML='';lockScroll(false);cancelAnimationFrame(cRaf);cv.hidden=true}
+$('#fBack').addEventListener('click',closeFin);
+$('#songBtn').addEventListener('click',()=>{hbSong();confetti()});
+$('#againBtn').addEventListener('click',()=>{closeFin();startGame()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!solo.hidden)closeSolo();else if(!game.hidden)closeGame();else if(!finov.hidden)closeFin()});
+}
+</script>
+</body>
+</html>
