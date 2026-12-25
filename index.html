@@ -524,7 +524,7 @@ function openSolo(i){lastSolo=i;const o=G[i];light(-1);playGirl(o);sayK=0;
  requestAnimationFrame(()=>soloIn.querySelectorAll('.bar b').forEach(b=>b.style.width=b.dataset.w+'%'));
  const sg=soloIn.querySelector('.soloGirl .g'),say=$('#say');
  const speak=()=>{const k=sayK++,tx=o.say[k%o.say.length];say.textContent=tx;say.classList.add('show');const vk=(o.vo||[]).find(([w])=>norm(tx).includes(w));let ms=1800;if(vk){ms=2600;if(!muted){stopSong();try{AUD.pause();AUD.src=vk[1];AUD.currentTime=0;AUD.play().catch(()=>{})}catch(e){}}}else if(o.voiceF&&o.voiceF.length&&LDB){stopSong();playFile(o.voiceF[k%o.voiceF.length])}else blip(o.mel[0]);clearTimeout(say._t);say._t=setTimeout(()=>say.classList.remove('show'),ms)};
- sg.addEventListener('pointerenter',speak);sg.addEventListener('click',speak);
+ let lastSp=0;const sp1=()=>{const n=Date.now();if(n-lastSp<500)return;lastSp=n;speak()};sg.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')sp1()});sg.addEventListener('click',sp1);
  const gift=$('#gift');gift.addEventListener('click',()=>{if(gift.classList.contains('opened'))return;gift.classList.add('shake');
   setTimeout(()=>{gift.classList.add('opened');gift.querySelector('span').textContent='Starter Pack';[72,76,79,84,88].forEach((n,k)=>tone(hz(n),.18,'square',.05,k*.07));
    const SL=[[20,12],[50,6],[80,12],[17,38],[50,32],[83,38],[28,60],[72,60]],st=$('#stks');
