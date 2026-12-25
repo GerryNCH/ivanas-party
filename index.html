@@ -666,7 +666,146 @@ $('#againBtn').addEventListener('click',()=>{closeFin();startGame()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!solo.hidden)closeSolo();else if(!game.hidden)closeGame();else if(!finov.hidden)closeFin()});
 }
 </script>
-<div id="fsGate" hidden style="position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 35%,#ff7cb8,#b0105f 70%,#3d0228);color:#fff;font-family:Rubik,system-ui,sans-serif">
+<style>
+#ftI{position:fixed;inset:0;z-index:9000;background:#1a0010;font-family:Rubik,system-ui,sans-serif;color:#fff;overflow:hidden}
+#ftI[hidden],#ftI [hidden]{display:none!important}
+#ftI *{box-sizing:border-box}
+#ftI .fts{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center}
+#ftI .glit{background:linear-gradient(rgba(255,60,160,.25),rgba(120,0,70,.35)),url(img/glitter.webp) center/cover}
+#ftI .glit::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.35),transparent 55%);pointer-events:none}
+#ftTap{justify-content:center;gap:26px;text-align:center;padding:24px;cursor:pointer}
+#ftTap h1{position:relative;margin:0;font:400 clamp(46px,13vw,84px)/1.05 Shrikhand,serif;text-shadow:3px 3px 0 #b0105f,0 0 28px rgba(255,255,255,.7)}
+#ftTap .go{position:relative;background:#fff;color:#c2116a;font-weight:900;font-size:clamp(19px,5.4vw,24px);padding:18px 30px;border-radius:999px;border:4px solid #ffd84d;box-shadow:0 8px 0 #7a0a42,0 0 34px rgba(255,255,255,.6);animation:ftPulse 1.2s ease-in-out infinite}
+.ftSpark{position:absolute;width:18px;height:18px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:ftTw 1.6s ease-in-out infinite;opacity:.9}
+@keyframes ftTw{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1.1);opacity:1}}
+@keyframes ftPulse{50%{transform:scale(1.06)}}
+#ftCall{background:#2a0618;justify-content:space-between;padding:70px 24px 60px}
+#ftCall .bg{position:absolute;inset:-40px;background:url(img/glitter.webp) center/cover;filter:blur(18px) brightness(.55) saturate(1.3)}
+#ftCall .top{position:relative;text-align:center}
+#ftCall .av{position:relative;width:150px;height:150px;margin:0 auto 22px;border-radius:50%;background:linear-gradient(135deg,#ff8cc6,#ff2e93);border:4px solid rgba(255,255,255,.85);overflow:hidden;animation:ftRing 1.4s ease-out infinite}
+@keyframes ftRing{0%{box-shadow:0 0 0 0 rgba(255,140,198,.7)}100%{box-shadow:0 0 0 34px rgba(255,140,198,0)}}
+#ftCall .av img{position:absolute;width:62%;height:auto}
+#ftCall .av img:nth-child(1){left:-6%;top:-2%}#ftCall .av img:nth-child(2){right:-6%;top:-2%}#ftCall .av img:nth-child(3){left:-6%;bottom:-14%}#ftCall .av img:nth-child(4){right:-6%;bottom:-14%}
+#ftCall h2{margin:0;font-size:clamp(30px,8.5vw,38px);font-weight:800}
+#ftCall p{margin:8px 0 0;font-size:17px;opacity:.85}
+#ftCall .btns{position:relative;display:flex;justify-content:space-around;width:100%;max-width:320px}
+#ftCall .cb{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;background:none;border:0;color:#fff;font-family:inherit;cursor:pointer}
+#ftCall .cb span{width:76px;height:76px;border-radius:50%;display:grid;place-items:center}
+#ftCall .dec span{background:#ff3b30}#ftCall .acc span{background:#34c759;animation:ftBounce 1s ease-in-out infinite}
+@keyframes ftBounce{50%{transform:translateY(-8px)}}
+#ftCall .cb svg{width:36px;height:36px}
+#ftVid{background:#100008}
+#ftVid .grid{position:absolute;inset:0 0 96px 0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;padding:4px}
+#ftVid .tile{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#ff9ccd,#b0105f);border:4px solid transparent;transition:border-color .2s,transform .3s}
+#ftVid .tile.talk{border-color:#34c759;transform:scale(1.02);z-index:2}
+#ftVid .face{position:absolute;left:50%;top:46%;width:min(118%,62vh);transform:translate(-50%,-50%);animation:ftBob 3s ease-in-out infinite}
+#ftVid .tile:nth-child(2) .face{animation-delay:-.7s}#ftVid .tile:nth-child(3) .face{animation-delay:-1.4s}#ftVid .tile:nth-child(4) .face{animation-delay:-2.1s}
+@keyframes ftBob{0%,100%{transform:translate(-50%,-50%) rotate(-2deg)}50%{transform:translate(-50%,-53%) rotate(2deg)}}
+#ftVid .tile.talk .face{animation:ftTalk .28s ease-in-out infinite}
+@keyframes ftTalk{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-51%) scale(1.04,.98)}}
+#ftVid .nm2{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:10px;font-weight:600;font-size:14px}
+#ftVid .bub{position:absolute;left:8%;right:8%;top:10%;background:#fff;color:#7a0a42;font-weight:800;font-size:clamp(14px,4vw,18px);line-height:1.2;text-align:center;padding:10px 12px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.35);transform:scale(0);transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+#ftVid .bub::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+#ftVid .tile.talk .bub{transform:scale(1)}
+#ftVid .self{position:absolute;right:14px;bottom:110px;width:96px;height:132px;border-radius:16px;overflow:hidden;border:3px solid #fff;background:linear-gradient(160deg,#ffe680,#ff8cc6);z-index:5;box-shadow:0 8px 20px rgba(0,0,0,.5);transform:translateY(200%);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+#ftVid .self.in{transform:none}
+#ftVid .self img{position:absolute;left:50%;bottom:-8%;width:130%;transform:translateX(-50%)}
+#ftVid .self .cr{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:26px}
+#ftVid .bar{position:absolute;left:0;right:0;bottom:0;height:96px;display:flex;justify-content:center;align-items:center;gap:22px;background:linear-gradient(transparent,rgba(0,0,0,.7));z-index:4}
+#ftVid .bar i{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-style:normal;font-size:22px}
+#ftVid .bar i.end{background:#ff3b30}
+#ftVid .timer{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.45);padding:4px 12px;border-radius:12px;font-size:14px;font-weight:600;z-index:6}
+#ftVid .wish{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;background:rgba(60,0,35,.55);opacity:0;pointer-events:none;transition:opacity .5s}
+#ftVid .wish.on{opacity:1;pointer-events:auto}
+#ftVid .wish h3{margin:0;font:400 clamp(40px,12vw,64px)/1.05 Shrikhand,serif;text-shadow:3px 3px 0 #b0105f,0 0 30px rgba(255,255,255,.7);transform:scale(.3);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+#ftVid .wish.on h3{transform:none}
+#ftVid .wish p{margin:0;font-weight:800;font-size:clamp(18px,5vw,24px)}
+#ftVid .enter{margin-top:14px;background:#fff;color:#c2116a;border:4px solid #ffd84d;border-radius:999px;padding:16px 28px;font:900 20px Rubik,sans-serif;box-shadow:0 8px 0 #7a0a42;cursor:pointer;opacity:0;transition:opacity .5s .9s}
+#ftVid .wish.on .enter{opacity:1}
+#ftSkip{position:absolute;top:12px;right:12px;z-index:20;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;font:600 13px Rubik,sans-serif;cursor:pointer}
+#ftConf{position:absolute;inset:0;z-index:8;pointer-events:none}
+#ftI .inner{position:relative;width:100%;max-width:520px;height:100%;margin:0 auto;overflow:hidden}
+@media (prefers-reduced-motion:reduce){#ftI *{animation:none!important;transition:none!important}}
+</style>
+<div id="ftI" role="dialog" aria-modal="true" aria-label="Интро">
+ <div class="inner">
+  <button id="ftSkip" type="button" hidden>Пропусни ›</button>
+  <div class="fts glit" id="ftTap" role="button" tabindex="0" aria-label="Докосни, за да започне">
+    <i class="ftSpark" style="left:12%;top:18%"></i><i class="ftSpark" style="left:82%;top:12%;animation-delay:-.5s"></i><i class="ftSpark" style="left:20%;top:72%;animation-delay:-1s;width:12px;height:12px"></i><i class="ftSpark" style="left:78%;top:68%;animation-delay:-.8s;width:24px;height:24px"></i><i class="ftSpark" style="left:50%;top:86%;animation-delay:-.3s"></i>
+    <h1>Ivana's Party</h1>
+    <div class="go">🎉 Докосни, за да започне</div>
+  </div>
+  <div class="fts" id="ftCall" hidden>
+    <div class="bg"></div>
+    <div class="top">
+      <div class="av"><img src="img/magi.webp" alt=""><img src="img/head.webp" alt=""><img src="img/tsveti4.webp" alt=""><img src="img/vladka.webp" alt=""></div>
+      <h2>Suga Babies🐻🌟</h2>
+      <p>FaceTime видео…</p>
+    </div>
+    <div class="btns">
+      <button class="cb dec" id="ftDec" type="button" aria-label="Откажи"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85a1 1 0 0 1-1.41-.02L.29 13.08a1 1 0 0 1 .03-1.43C3.37 8.77 7.48 7 12 7s8.63 1.77 11.68 4.65a1 1 0 0 1 .03 1.43l-2.48 2.47a1 1 0 0 1-1.41.02c-.79-.73-1.68-1.36-2.66-1.85a1 1 0 0 1-.56-.9v-3.1A15.3 15.3 0 0 0 12 9z"/></svg></span>Откажи</button>
+      <button class="cb acc" id="ftAcc" type="button" aria-label="Приеми"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M15 8v8H5V8h10m1-2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4V7a1 1 0 0 0-1-1z"/></svg></span>Приеми</button>
+    </div>
+  </div>
+  <div class="fts" id="ftVid" hidden>
+    <div class="timer" id="ftTimer">00:00</div>
+    <div class="grid">
+      <div class="tile"><img class="face" src="img/magi.webp" alt="Маги"><div class="bub">Искам да пия коктейли!</div><span class="nm2">Маги</span></div>
+      <div class="tile"><img class="face" src="img/head.webp" alt="Гери"><div class="bub">Бобец!</div><span class="nm2">Гери</span></div>
+      <div class="tile"><img class="face" src="img/tsveti4.webp" alt="Цвети"><div class="bub">Ние е от значение!</div><span class="nm2">Цвети</span></div>
+      <div class="tile"><img class="face" src="img/vladka.webp" alt="Влади"><div class="bub">Е тва е супер тъпо!</div><span class="nm2">Влади</span></div>
+    </div>
+    <div class="self" id="ftSelf"><img src="img/ivana2.webp" alt="Ивана"><span class="cr">👑</span></div>
+    <div class="bar"><i>🎙️</i><i>📷</i><i class="end">✕</i></div>
+    <div class="wish" id="ftWish">
+      <h3>Честит рожден ден, Ивана!</h3>
+      <p>Имаме изненада за теб… 🎁</p>
+      <button class="enter" id="ftEnter" type="button">Влез в партито →</button>
+    </div>
+    <canvas id="ftConf"></canvas>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+const q=s=>document.getElementById(s),I=q('ftI');
+const scr=id=>['ftTap','ftCall','ftVid'].forEach(k=>q(k).hidden=k!==id);
+const LINES=['Искам да пия коктейли!','Бобец!','Ние е от значение!','Е тва е супер тъпо!'];
+let C=null,run=0,ringT=null,tick=null;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ac(){try{C=C||new (window.AudioContext||window.webkitAudioContext)();if(C.state==='suspended')C.resume()}catch(e){}return C}
+function tn(f,t0,d,type,vol){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol||.15,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.05)}
+function ring1(){const c=ac();if(!c)return;const t=c.currentTime;[784,988,1175,988,784,988,1175,1319].forEach((f,i)=>{tn(f,t+i*.14,.22,'triangle',.12);tn(f*2,t+i*.14,.12,'sine',.03)})}
+function chime(){const c=ac();if(!c)return;const t=c.currentTime;[1047,1319,1568].forEach((f,i)=>tn(f,t+i*.08,.35,'sine',.1))}
+function pop(){const c=ac();if(!c)return;const t=c.currentTime;tn(523,t,.1,'square',.06);tn(1046,t+.06,.18,'triangle',.08)}
+function fan(){const c=ac();if(!c)return;const t=c.currentTime;[[523,0],[659,.12],[784,.24],[1047,.4],[784,.62],[1047,.76]].forEach(([f,d])=>{tn(f,t+d,.35,'square',.05);tn(f,t+d,.5,'triangle',.08)})}
+const clips=['audio/magi-v4.mp3','audio/geri-v1.mp3',null,'audio/vladi-v1.mp3'].map(u=>{if(!u)return null;const a=new Audio(u);a.preload='auto';return a});
+function say(i){return new Promise(res=>{const a=clips[i];if(!a){chime();setTimeout(res,1500);return}let done=false;const fin=()=>{if(!done){done=true;setTimeout(res,250)}};try{a.currentTime=0;a.onended=fin;a.play().catch(()=>setTimeout(fin,1400));setTimeout(fin,5000)}catch(e){setTimeout(fin,1400)}})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function begin(){if(q('ftTap').hidden)return;ac();clips.forEach(a=>{if(a){a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})}});
+ const my=++run;scr('ftCall');q('ftSkip').hidden=false;ring1();ringT=setInterval(ring1,2200);
+ setTimeout(()=>{if(my===run&&!q('ftCall').hidden)accept()},7000)}
+q('ftTap').addEventListener('click',begin);
+q('ftTap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')begin()});
+async function accept(){if(q('ftCall').hidden)return;const my=run;clearInterval(ringT);pop();scr('ftVid');
+ let s=0;clearInterval(tick);tick=setInterval(()=>{s++;q('ftTimer').textContent='00:'+String(s).padStart(2,'0')},1000);
+ await wait(900);if(my!==run)return;q('ftSelf').classList.add('in');await wait(700);
+ const T=[...I.querySelectorAll('.tile')];
+ for(let i=0;i<T.length;i++){if(my!==run)return;T.forEach(t=>t.classList.remove('talk'));T[i].classList.add('talk');await say(i)}
+ if(my!==run)return;T.forEach(t=>t.classList.remove('talk'));await wait(300);if(my!==run)return;
+ T.forEach(t=>{t.classList.add('talk');t.querySelector('.bub').textContent='Честит рожден ден! 🎂'});fan();conf();
+ await wait(1600);if(my!==run)return;T.forEach(t=>t.classList.remove('talk'));q('ftWish').classList.add('on')}
+q('ftAcc').addEventListener('click',accept);q('ftDec').addEventListener('click',accept);
+function finish(){run++;clearInterval(ringT);clearInterval(tick);clips.forEach(a=>{if(a)try{a.pause()}catch(e){}});I.hidden=true;try{document.documentElement.style.overflow=''}catch(e){}}
+q('ftEnter').addEventListener('click',finish);q('ftSkip').addEventListener('click',finish);
+const cv=q('ftConf'),cx=cv.getContext('2d');let P=[],raf=0;
+function conf(){if(calm)return;const r=cv.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);const W=r.width,H=r.height;
+ const cols=['#ff2e93','#ffd84d','#ffffff','#ff8cc6','#7ee0ff','#b388ff'];
+ for(let i=0;i<180;i++)P.push({x:W/2+(Math.random()-.5)*60,y:H*.55,vx:(Math.random()-.5)*9,vy:-Math.random()*13-4,s:4+Math.random()*6,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.4,l:0});
+ cancelAnimationFrame(raf);(function f(){cx.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;p.l++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});P=P.filter(p=>p.y<H+20&&p.l<400);if(P.length)raf=requestAnimationFrame(f);else cx.clearRect(0,0,W,H)})()}
+})();
+</script>
+
+<div id="fsGate" hidden style="position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.35),transparent 55%),linear-gradient(rgba(255,60,160,.25),rgba(120,0,70,.35)),url(img/glitter.webp) center/cover;color:#fff;font-family:Rubik,system-ui,sans-serif">
 <div style="font:400 clamp(44px,12vw,84px)/1.05 Shrikhand,Rubik,serif;text-shadow:3px 3px 0 #b0105f,0 0 24px rgba(255,255,255,.6)">Ivana's Party</div>
 <div style="font-weight:800;font-size:clamp(20px,5vw,28px)">Честит 25-и рожден ден, Ивана!</div>
 <a id="fsGo" href="https://gerrynch.github.io/ivanas-party/" target="_blank" rel="noopener" style="display:inline-block;padding:20px 34px;border-radius:999px;background:#fff;color:#c2116a;font:900 clamp(22px,6vw,30px)/1.1 Rubik,system-ui,sans-serif;text-decoration:none;border:4px solid #ffd84d;box-shadow:0 8px 0 #7a0a42,0 0 40px rgba(255,255,255,.7)">🎉 Докосни, за да започне партито</a>
