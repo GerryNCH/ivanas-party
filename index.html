@@ -705,8 +705,9 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!solo.hidd
 #ftVid .tile.talk .face{animation:ftTalk .28s ease-in-out infinite}
 @keyframes ftTalk{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-51%) scale(1.04,.98)}}
 #ftVid .nm2{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:10px;font-weight:600;font-size:14px}
-#ftVid .bub{position:absolute;left:8%;right:8%;top:10%;background:#fff;color:#7a0a42;font-weight:800;font-size:clamp(14px,4vw,18px);line-height:1.2;text-align:center;padding:10px 12px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.35);transform:scale(0);transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-#ftVid .bub::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+#ftVid .ftb{position:absolute;left:6%;right:6%;top:8%;width:auto;height:auto;aspect-ratio:auto;border-radius:18px;animation:none;word-break:normal;hyphens:none;background:#fff;color:#7a0a42;font-weight:800;font-size:clamp(14px,4vw,18px);line-height:1.2;text-align:center;padding:10px 12px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.35);transform:scale(0);transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+#ftVid .tile.talk .ftb,#ftVid .tile.cheer .ftb{transform:scale(1)}
+#ftVid .ftb::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
 #ftVid .tile.talk .bub{transform:scale(1)}
 #ftVid .self{position:absolute;right:14px;bottom:110px;width:96px;height:132px;border-radius:16px;overflow:hidden;border:3px solid #fff;background:linear-gradient(160deg,#ffe680,#ff8cc6);z-index:5;box-shadow:0 8px 20px rgba(0,0,0,.5);transform:translateY(200%);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
 #ftVid .self.in{transform:none}
@@ -714,15 +715,14 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!solo.hidd
 #ftVid .self .cr{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:26px}
 #ftVid .bar{position:absolute;left:0;right:0;bottom:0;height:96px;display:flex;justify-content:center;align-items:center;gap:22px;background:linear-gradient(transparent,rgba(0,0,0,.7));z-index:4}
 #ftVid .bar i{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-style:normal;font-size:22px}
-#ftVid .bar i.end{background:#ff3b30}
+#ftVid .bar .end{width:64px;height:64px;border-radius:50%;border:0;background:#ff3b30;color:#fff;font-size:26px;font-weight:800;cursor:pointer}
+#ftVid .bar .end.go{animation:ftEndP 1s ease-in-out infinite;box-shadow:0 0 0 0 rgba(255,59,48,.7)}
+@keyframes ftEndP{0%{box-shadow:0 0 0 0 rgba(255,59,48,.7);transform:scale(1)}70%{box-shadow:0 0 0 22px rgba(255,59,48,0);transform:scale(1.08)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0);transform:scale(1)}}
+#ftVid .hang{position:absolute;left:12px;right:12px;bottom:104px;z-index:6;text-align:center;font-weight:900;font-size:clamp(17px,4.8vw,22px);line-height:1.25;background:rgba(255,255,255,.95);color:#c2116a;border-radius:18px;padding:12px 14px;box-shadow:0 8px 22px rgba(0,0,0,.4);opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s;pointer-events:none}
+#ftVid .hang.on{opacity:1;transform:none}
+#ftVid .hang span{display:block;font-size:26px;animation:ftBounce .8s ease-in-out infinite}
+#ftVid.ending .self{bottom:196px}
 #ftVid .timer{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.45);padding:4px 12px;border-radius:12px;font-size:14px;font-weight:600;z-index:6}
-#ftVid .wish{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;background:rgba(60,0,35,.55);opacity:0;pointer-events:none;transition:opacity .5s}
-#ftVid .wish.on{opacity:1;pointer-events:auto}
-#ftVid .wish h3{margin:0;font:400 clamp(40px,12vw,64px)/1.05 Shrikhand,serif;text-shadow:3px 3px 0 #b0105f,0 0 30px rgba(255,255,255,.7);transform:scale(.3);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
-#ftVid .wish.on h3{transform:none}
-#ftVid .wish p{margin:0;font-weight:800;font-size:clamp(18px,5vw,24px)}
-#ftVid .enter{margin-top:14px;background:#fff;color:#c2116a;border:4px solid #ffd84d;border-radius:999px;padding:16px 28px;font:900 20px Rubik,sans-serif;box-shadow:0 8px 0 #7a0a42;cursor:pointer;opacity:0;transition:opacity .5s .9s}
-#ftVid .wish.on .enter{opacity:1}
 #ftSkip{position:absolute;top:12px;right:12px;z-index:20;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;font:600 13px Rubik,sans-serif;cursor:pointer}
 #ftConf{position:absolute;inset:0;z-index:8;pointer-events:none}
 #ftI .inner{position:relative;width:100%;max-width:520px;height:100%;margin:0 auto;overflow:hidden}
@@ -752,53 +752,49 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!solo.hidd
   <div class="fts" id="ftVid" hidden>
     <div class="timer" id="ftTimer">00:00</div>
     <div class="grid">
-      <div class="tile"><img class="face" src="img/magi.webp" alt="Маги"><div class="bub">Искам да пия коктейли!</div><span class="nm2">Маги</span></div>
-      <div class="tile"><img class="face" src="img/head.webp" alt="Гери"><div class="bub">Бобец!</div><span class="nm2">Гери</span></div>
-      <div class="tile"><img class="face" src="img/tsveti4.webp" alt="Цвети"><div class="bub">Ние е от значение!</div><span class="nm2">Цвети</span></div>
-      <div class="tile"><img class="face" src="img/vladka.webp" alt="Влади"><div class="bub">Е тва е супер тъпо!</div><span class="nm2">Влади</span></div>
+      <div class="tile"><img class="face" src="img/magi.webp" alt="Маги"><div class="ftb">Искам да пия коктейли!</div><span class="nm2">Маги</span></div>
+      <div class="tile"><img class="face" src="img/head.webp" alt="Гери"><div class="ftb">Бобец!</div><span class="nm2">Гери</span></div>
+      <div class="tile"><img class="face" src="img/tsveti4.webp" alt="Цвети"><div class="ftb">Ние е от значение!</div><span class="nm2">Цвети</span></div>
+      <div class="tile"><img class="face" src="img/vladka.webp" alt="Влади"><div class="ftb">Е тва е супер тъпо!</div><span class="nm2">Влади</span></div>
     </div>
     <div class="self" id="ftSelf"><img src="img/ivana2.webp" alt="Ивана"><span class="cr">👑</span></div>
-    <div class="bar"><i>🎙️</i><i>📷</i><i class="end">✕</i></div>
-    <div class="wish" id="ftWish">
-      <h3>Честит рожден ден, Ивана!</h3>
-      <p>Имаме изненада за теб… 🎁</p>
-      <button class="enter" id="ftEnter" type="button">Влез в партито →</button>
-    </div>
+    <div class="hang" id="ftHang">Затвори разговора – изненадата те чака!<span>⬇</span></div>
+    <div class="bar"><i>🎙️</i><i>📷</i><button class="end" id="ftEnd" type="button" aria-label="Затвори разговора">✕</button></div>
+    
     <canvas id="ftConf"></canvas>
   </div>
  </div>
 </div>
 <script>
 (function(){
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 const q=s=>document.getElementById(s),I=q('ftI');
 const scr=id=>['ftTap','ftCall','ftVid'].forEach(k=>q(k).hidden=k!==id);
 const LINES=['Искам да пия коктейли!','Бобец!','Ние е от значение!','Е тва е супер тъпо!'];
 let C=null,run=0,ringT=null,tick=null;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function ac(){try{C=C||new (window.AudioContext||window.webkitAudioContext)();if(C.state==='suspended')C.resume()}catch(e){}return C}
-function tn(f,t0,d,type,vol){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol||.15,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.05)}
-function ring1(){const c=ac();if(!c)return;const t=c.currentTime;[784,988,1175,988,784,988,1175,1319].forEach((f,i)=>{tn(f,t+i*.14,.22,'triangle',.12);tn(f*2,t+i*.14,.12,'sine',.03)})}
-function chime(){const c=ac();if(!c)return;const t=c.currentTime;[1047,1319,1568].forEach((f,i)=>tn(f,t+i*.08,.35,'sine',.1))}
-function pop(){const c=ac();if(!c)return;const t=c.currentTime;tn(523,t,.1,'square',.06);tn(1046,t+.06,.18,'triangle',.08)}
-function fan(){const c=ac();if(!c)return;const t=c.currentTime;[[523,0],[659,.12],[784,.24],[1047,.4],[784,.62],[1047,.76]].forEach(([f,d])=>{tn(f,t+d,.35,'square',.05);tn(f,t+d,.5,'triangle',.08)})}
+const SND={};['ring','chime','pop','fan'].forEach(k=>{const a=new Audio('audio/ft-'+k+'.mp3');a.preload='auto';SND[k]=a});SND.ring.loop=true;
+function sp(k){const a=SND[k];try{a.currentTime=0;a.play().catch(()=>{})}catch(e){}}
+function chime(){sp('chime')}function pop(){sp('pop')}function fan(){sp('fan')}
 const clips=['audio/magi-v4.mp3','audio/geri-v1.mp3',null,'audio/vladi-v1.mp3'].map(u=>{if(!u)return null;const a=new Audio(u);a.preload='auto';return a});
 function say(i){return new Promise(res=>{const a=clips[i];if(!a){chime();setTimeout(res,1500);return}let done=false;const fin=()=>{if(!done){done=true;setTimeout(res,250)}};try{a.currentTime=0;a.onended=fin;a.play().catch(()=>setTimeout(fin,1400));setTimeout(fin,5000)}catch(e){setTimeout(fin,1400)}})}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function begin(){if(q('ftTap').hidden)return;ac();clips.forEach(a=>{if(a){a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})}});
- const my=++run;scr('ftCall');q('ftSkip').hidden=false;ring1();ringT=setInterval(ring1,2200);
+function begin(){if(q('ftTap').hidden)return;ac();clips.concat(Object.values(SND)).forEach(a=>{if(a&&a!==SND.ring){a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})}});
+ const my=++run;scr('ftCall');q('ftSkip').hidden=false;sp('ring');
  setTimeout(()=>{if(my===run&&!q('ftCall').hidden)accept()},7000)}
 q('ftTap').addEventListener('click',begin);
 q('ftTap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')begin()});
-async function accept(){if(q('ftCall').hidden)return;const my=run;clearInterval(ringT);pop();scr('ftVid');
+async function accept(){if(q('ftCall').hidden)return;const my=run;try{SND.ring.pause()}catch(e){}pop();scr('ftVid');
  let s=0;clearInterval(tick);tick=setInterval(()=>{s++;q('ftTimer').textContent='00:'+String(s).padStart(2,'0')},1000);
  await wait(900);if(my!==run)return;q('ftSelf').classList.add('in');await wait(700);
  const T=[...I.querySelectorAll('.tile')];
  for(let i=0;i<T.length;i++){if(my!==run)return;T.forEach(t=>t.classList.remove('talk'));T[i].classList.add('talk');await say(i)}
  if(my!==run)return;T.forEach(t=>t.classList.remove('talk'));await wait(300);if(my!==run)return;
- T.forEach(t=>{t.classList.add('talk');t.querySelector('.bub').textContent='Честит рожден ден! 🎂'});fan();conf();
- await wait(1600);if(my!==run)return;T.forEach(t=>t.classList.remove('talk'));q('ftWish').classList.add('on')}
+ T.forEach(t=>{t.classList.add('cheer');t.querySelector('.ftb').textContent='Честит рожден ден, Ивана! 🎂'});fan();conf();
+ await wait(1800);if(my!==run)return;q('ftVid').classList.add('ending');q('ftHang').classList.add('on');q('ftEnd').classList.add('go')}
 q('ftAcc').addEventListener('click',accept);q('ftDec').addEventListener('click',accept);
-function finish(){run++;clearInterval(ringT);clearInterval(tick);clips.forEach(a=>{if(a)try{a.pause()}catch(e){}});I.hidden=true;try{document.documentElement.style.overflow=''}catch(e){}}
-q('ftEnter').addEventListener('click',finish);q('ftSkip').addEventListener('click',finish);
+function finish(){run++;clearInterval(tick);clips.concat(Object.values(SND)).forEach(a=>{if(a)try{a.pause()}catch(e){}});I.hidden=true;try{document.documentElement.style.overflow=''}catch(e){}}
+q('ftEnd').addEventListener('click',finish);q('ftSkip').addEventListener('click',finish);
 const cv=q('ftConf'),cx=cv.getContext('2d');let P=[],raf=0;
 function conf(){if(calm)return;const r=cv.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);const W=r.width,H=r.height;
  const cols=['#ff2e93','#ffd84d','#ffffff','#ff8cc6','#7ee0ff','#b388ff'];
