@@ -773,18 +773,17 @@ const scr=id=>['ftTap','ftCall','ftVid'].forEach(k=>q(k).hidden=k!==id);
 const LINES=['Искам да пия коктейли!','Бобец!','Ние е от значение!','Е тва е супер тъпо!'];
 let C=null,run=0,ringT=null,tick=null;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function ac(){try{C=C||new (window.AudioContext||window.webkitAudioContext)();if(C.state==='suspended')C.resume()}catch(e){}return C}
-const SND={};['ring','chime','pop','fan'].forEach(k=>{const a=new Audio('audio/ft-'+k+'.mp3');a.preload='auto';SND[k]=a});SND.ring.loop=true;
-function sp(k){const a=SND[k];try{a.currentTime=0;a.play().catch(()=>{})}catch(e){}}
+const P1=new Audio(),P2=new Audio();P1.preload=P2.preload='auto';
+function sp(k){try{P2.loop=false;P2.src='audio/ft-'+k+'.mp3';P2.currentTime=0;P2.play().catch(()=>{})}catch(e){}}
 function chime(){sp('chime')}function pop(){sp('pop')}function fan(){sp('fan')}
-const clips=['audio/magi-v4.mp3','audio/geri-v1.mp3',null,'audio/vladi-v1.mp3'].map(u=>{if(!u)return null;const a=new Audio(u);a.preload='auto';return a});
-function say(i){return new Promise(res=>{const a=clips[i];if(!a){chime();setTimeout(res,1500);return}let done=false;const fin=()=>{if(!done){done=true;setTimeout(res,250)}};try{a.currentTime=0;a.onended=fin;a.play().catch(()=>setTimeout(fin,1400));setTimeout(fin,5000)}catch(e){setTimeout(fin,1400)}})}
+const VO=['audio/magi-v4.mp3','audio/geri-v1.mp3',null,'audio/vladi-v1.mp3'];VO.forEach(u=>{if(u){const l=document.createElement('link');l.rel='preload';l.as='audio';l.href=u;document.head.appendChild(l)}});
+function say(i){return new Promise(res=>{const u=VO[i];if(!u){chime();setTimeout(res,1500);return}let done=false;const fin=()=>{if(!done){done=true;setTimeout(res,250)}};try{P1.loop=false;P1.src=u;P1.currentTime=0;P1.onended=fin;P1.play().catch(()=>setTimeout(fin,1400));setTimeout(fin,5000)}catch(e){setTimeout(fin,1400)}})}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function begin(){if(q('ftTap').hidden)return;ac();clips.concat(Object.values(SND)).forEach(a=>{if(a&&a!==SND.ring){a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})}});
- const my=++run;scr('ftCall');q('ftSkip').hidden=false;sp('ring');
+function begin(){if(q('ftTap').hidden)return;ac();try{P2.src='audio/ft-silent.mp3';P2.play().catch(()=>{})}catch(e){}const my=++run;scr('ftCall');q('ftSkip').hidden=false;try{P1.src='audio/ft-ring.mp3';P1.loop=true;P1.currentTime=0;P1.play().catch(()=>{})}catch(e){}
  setTimeout(()=>{if(my===run&&!q('ftCall').hidden)accept()},7000)}
 q('ftTap').addEventListener('click',begin);
 q('ftTap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')begin()});
-async function accept(){if(q('ftCall').hidden)return;const my=run;try{SND.ring.pause()}catch(e){}pop();scr('ftVid');
+async function accept(){if(q('ftCall').hidden)return;const my=run;try{P1.pause();P1.loop=false}catch(e){}pop();scr('ftVid');
  let s=0;clearInterval(tick);tick=setInterval(()=>{s++;q('ftTimer').textContent='00:'+String(s).padStart(2,'0')},1000);
  await wait(900);if(my!==run)return;q('ftSelf').classList.add('in');await wait(700);
  const T=[...I.querySelectorAll('.tile')];
@@ -793,7 +792,7 @@ async function accept(){if(q('ftCall').hidden)return;const my=run;try{SND.ring.p
  T.forEach(t=>{t.classList.add('cheer');t.querySelector('.ftb').textContent='Честит рожден ден, Ивана! 🎂'});fan();conf();
  await wait(1800);if(my!==run)return;q('ftVid').classList.add('ending');q('ftHang').classList.add('on');q('ftEnd').classList.add('go')}
 q('ftAcc').addEventListener('click',accept);q('ftDec').addEventListener('click',accept);
-function finish(){run++;clearInterval(tick);clips.concat(Object.values(SND)).forEach(a=>{if(a)try{a.pause()}catch(e){}});I.hidden=true;try{document.documentElement.style.overflow=''}catch(e){}}
+function finish(){run++;clearInterval(tick);[P1,P2].forEach(a=>{try{a.pause();a.loop=false}catch(e){}});I.hidden=true;try{document.documentElement.style.overflow=''}catch(e){}}
 q('ftEnd').addEventListener('click',finish);q('ftSkip').addEventListener('click',finish);
 const cv=q('ftConf'),cx=cv.getContext('2d');let P=[],raf=0;
 function conf(){if(calm)return;const r=cv.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);const W=r.width,H=r.height;
