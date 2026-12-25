@@ -675,6 +675,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!solo.hidd
 #ftI .glit::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.35),transparent 55%);pointer-events:none}
 #ftTap{justify-content:center;gap:26px;text-align:center;padding:24px;cursor:pointer}
 #ftTap h1{position:relative;margin:0;font:400 clamp(46px,13vw,84px)/1.05 Shrikhand,serif;text-shadow:3px 3px 0 #b0105f,0 0 28px rgba(255,255,255,.7)}
+#ftTap .sub2{position:relative;font-weight:800;font-size:clamp(19px,5.2vw,26px);text-shadow:0 2px 8px rgba(120,0,60,.6)}
 #ftTap .go{position:relative;background:#fff;color:#c2116a;font-weight:900;font-size:clamp(19px,5.4vw,24px);padding:18px 30px;border-radius:999px;border:4px solid #ffd84d;box-shadow:0 8px 0 #7a0a42,0 0 34px rgba(255,255,255,.6);animation:ftPulse 1.2s ease-in-out infinite}
 .ftSpark{position:absolute;width:18px;height:18px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:ftTw 1.6s ease-in-out infinite;opacity:.9}
 @keyframes ftTw{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1.1);opacity:1}}
@@ -733,7 +734,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!solo.hidd
   <div class="fts glit" id="ftTap" role="button" tabindex="0" aria-label="Докосни, за да започне">
     <i class="ftSpark" style="left:12%;top:18%"></i><i class="ftSpark" style="left:82%;top:12%;animation-delay:-.5s"></i><i class="ftSpark" style="left:20%;top:72%;animation-delay:-1s;width:12px;height:12px"></i><i class="ftSpark" style="left:78%;top:68%;animation-delay:-.8s;width:24px;height:24px"></i><i class="ftSpark" style="left:50%;top:86%;animation-delay:-.3s"></i>
     <h1>Ivana's Party</h1>
-    <div class="go">🎉 Докосни, за да започне</div>
+    <div class="sub2">Честит 25-и рожден ден, Ивана!</div>
+    <div class="go">🎉 Докосни, за да започне партито</div>
   </div>
   <div class="fts" id="ftCall" hidden>
     <div class="bg"></div>
@@ -805,14 +807,8 @@ function conf(){if(calm)return;const r=cv.getBoundingClientRect();cv.width=r.wid
 })();
 </script>
 
-<div id="fsGate" hidden style="position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.35),transparent 55%),linear-gradient(rgba(255,60,160,.25),rgba(120,0,70,.35)),url(img/glitter.webp) center/cover;color:#fff;font-family:Rubik,system-ui,sans-serif">
-<div style="font:400 clamp(44px,12vw,84px)/1.05 Shrikhand,Rubik,serif;text-shadow:3px 3px 0 #b0105f,0 0 24px rgba(255,255,255,.6)">Ivana's Party</div>
-<div style="font-weight:800;font-size:clamp(20px,5vw,28px)">Честит 25-и рожден ден, Ивана!</div>
-<a id="fsGo" href="https://gerrynch.github.io/ivanas-party/" target="_blank" rel="noopener" style="display:inline-block;padding:20px 34px;border-radius:999px;background:#fff;color:#c2116a;font:900 clamp(22px,6vw,30px)/1.1 Rubik,system-ui,sans-serif;text-decoration:none;border:4px solid #ffd84d;box-shadow:0 8px 0 #7a0a42,0 0 40px rgba(255,255,255,.7)">🎉 Докосни, за да започне партито</a>
-<button id="fsStay" type="button" style="background:none;border:0;color:#ffe3f1;text-decoration:underline;font:600 15px system-ui,sans-serif;cursor:pointer">или играй тук</button>
-</div>
-<a id="fsLink" href="https://gerrynch.github.io/ivanas-party/" target="_blank" rel="noopener" hidden style="position:fixed;left:12px;top:12px;z-index:9999;padding:10px 16px;border-radius:999px;background:#fff;color:#c2116a;font:800 15px/1.1 system-ui,sans-serif;text-decoration:none;border:3px solid #ff4fa0;box-shadow:0 4px 14px rgba(0,0,0,.35)">📱 Отвори на цял екран</a>
-<script>(function(){var em=true;try{em=window.self!==window.top}catch(e){}if(!em)return;var g=document.getElementById('fsGate'),l=document.getElementById('fsLink');g.hidden=false;g.style.display='flex';l.hidden=false;
-document.getElementById('fsStay').addEventListener('click',function(){g.hidden=true;g.style.display='none'})})();</script>
+
+<a id="fsLink" href="https://gerrynch.github.io/ivanas-party/" target="_blank" rel="noopener" hidden style="position:fixed;left:12px;top:12px;z-index:8999;padding:10px 16px;border-radius:999px;background:#fff;color:#c2116a;font:800 15px/1.1 system-ui,sans-serif;text-decoration:none;border:3px solid #ff4fa0;box-shadow:0 4px 14px rgba(0,0,0,.35)">📱 Отвори на цял екран</a>
+<script>(function(){var em=true;try{em=window.self!==window.top}catch(e){}if(em)document.getElementById('fsLink').hidden=false})();</script>
 </body>
 </html>
