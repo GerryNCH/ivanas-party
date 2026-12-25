@@ -106,6 +106,18 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .hero{position:relative;container-type:size;aspect-ratio:3/2;background:#e86aa8 url(img/stage.webp) center/cover;border-radius:26px;overflow:hidden;border:4px solid #fff;box-shadow:0 0 0 4px #ff8cc6,0 20px 50px rgba(80,0,45,.5)}
 .hero::before{content:"";position:absolute;inset:0;background:rgba(40,0,28,.55);opacity:0;transition:opacity .3s;z-index:1;pointer-events:none}
 .hero.lit::before{opacity:1}
+.hero::before{background:rgba(25,0,18,.68)}
+.lineup.lit .g:not(.on) .fig{filter:brightness(.3) saturate(.5)!important}
+.lineup.lit .g:not(.on) .nm{opacity:.55}
+.nav{position:absolute;top:52%;z-index:6;width:clamp(44px,11cqw,64px);height:clamp(44px,11cqw,64px);border-radius:50%;border:3px solid #fff;background:rgba(255,46,147,.92);color:#fff;font:900 clamp(30px,8cqw,44px)/1 Rubik,sans-serif;display:grid;place-items:center;padding:0 0 4px;cursor:pointer;box-shadow:0 0 18px rgba(255,140,198,.9);animation:navP 1.6s ease-in-out infinite}
+.nav.prev{left:2%}.nav.next{right:2%}
+@keyframes navP{50%{transform:scale(1.1)}}
+.pick{margin:14px auto 0;max-width:560px;text-align:center;background:rgba(60,0,35,.72);border:3px solid #ff8cc6;border-radius:24px;padding:14px 16px 12px;color:#fff;box-shadow:0 0 24px rgba(255,140,198,.45)}
+.pk-top b{display:block;font:400 clamp(30px,8vw,42px)/1.1 Shrikhand,Rubik,serif;color:#fff;text-shadow:2px 2px 0 #b0105f}
+.pk-top span{display:block;margin-top:2px;font-weight:800;font-size:clamp(15px,4vw,19px);color:#ffd1e8}
+.pick .btn{margin-top:12px}
+.pk-hint{margin:10px 0 0;font-weight:600;font-size:14px;opacity:.85}
+@media (prefers-reduced-motion:reduce){.nav{animation:none}}
 .ttl{position:absolute;left:0;right:0;top:14.5%;z-index:2;margin:0;text-align:center;font:400 clamp(30px,8.6cqw,118px)/1 Shrikhand,Rubik,sans-serif;pointer-events:none}
 .chrome span,.ttl span{display:inline-block;background:linear-gradient(180deg,#fff 0%,#ffe1f1 42%,#ff4fa8 52%,#ffd1ea 78%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #b0105f;filter:drop-shadow(0 0 10px #fff) drop-shadow(0 5px 0 #8e0a4f);animation:hop 2.2s ease-in-out infinite;padding:0 .02em}
 @keyframes hop{50%{transform:translateY(-6%) rotate(-3deg)}}
@@ -131,8 +143,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <svg class="spk" style="right:21%;top:27%;animation-delay:.5s" viewBox="0 0 20 20"><path d="M10 0 12 8 20 10 12 12 10 20 8 12 0 10 8 8Z"/></svg>
     <svg class="spk" style="left:30%;top:31%;width:2cqw;animation-delay:1s" viewBox="0 0 20 20"><path d="M10 0 12 8 20 10 12 12 10 20 8 12 0 10 8 8Z"/></svg>
     <div class="lineup" id="lineup"></div>
+    <button class="nav prev" id="navPrev" type="button" aria-label="Предишно момиче">‹</button><button class="nav next" id="navNext" type="button" aria-label="Следващо момиче">›</button>
   </section>
-  <p class="hint"><span class="pill">Посочи момиче: светва прожектор и тръгва нейната песен. Цъкни, за да отвориш сцената ѝ.</span></p>
+  <div class="pick" id="pick" aria-live="polite"><div class="pk-top"><b id="pkName">Ивана</b><span id="pkTitle">Рожденицата</span></div><button class="btn" id="pkOpen" type="button">🎁 Отвори нейната сцена</button><p class="pk-hint">Сменяй момичетата със стрелките ‹ › или ги докосни</p></div>
   <p class="hint" style="margin-top:22px"><button class="btn big" id="playBtn" type="button">Започни играта</button></p>
 </div>
 <button id="mute" type="button" aria-pressed="false">Звук: вкл.</button>
@@ -485,10 +498,14 @@ const ORDER=[1,2,0,3,4];
 function rerender(){if(litI>=0)return;lu.innerHTML=ORDER.map(i=>girl(G[i],i,'button',i===0?'star':'')).join('')}
 lu.innerHTML=ORDER.map(i=>girl(G[i],i,'button',i===0?'star':'')).join('');
 let litI=-1,ptr='mouse';
-function light(i){litI=i;lu.querySelectorAll('.g').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));lu.classList.toggle('lit',i>=0);hero.classList.toggle('lit',i>=0);if(i>=0)playGirl(G[i]);else stopSong()}
+function updPick(i){const k=i>=0?i:0,o=G[k];$('#pkName').textContent=o.name;$('#pkTitle').textContent=o.title||'';$('#pkOpen').textContent='🎁 Отвори сцената на '+o.name}
+function light(i){litI=i;updPick(i);lu.querySelectorAll('.g').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));lu.classList.toggle('lit',i>=0);hero.classList.toggle('lit',i>=0);if(i>=0)playGirl(G[i]);else stopSong()}
 lu.addEventListener('pointerdown',e=>{ptr=e.pointerType});
 lu.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.g');if(b&&+b.dataset.i!==litI)light(+b.dataset.i)});
-lu.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')light(-1)});
+function step(d){ac();const p=ORDER.indexOf(litI<0?0:litI);light(ORDER[(p+d+ORDER.length)%ORDER.length])}
+$('#navPrev').addEventListener('click',()=>step(-1));$('#navNext').addEventListener('click',()=>step(1));
+$('#pkOpen').addEventListener('click',()=>{ac();openSolo(litI<0?0:litI)});
+document.addEventListener('introdone',()=>{try{ac();light(0)}catch(e){}});
 lu.addEventListener('click',e=>{const b=e.target.closest('.g');if(!b)return;const i=+b.dataset.i;ac();
  if(ptr!=='mouse'&&litI!==i){light(i);return}openSolo(i)});
 const lockScroll=on=>{document.body.style.overflow=on?'hidden':''};
@@ -497,7 +514,8 @@ const lockScroll=on=>{document.body.style.overflow=on?'hidden':''};
 const solo=$('#solo'),soloIn=$('#soloIn');
 const BOX=`<svg viewBox="0 0 150 140" aria-hidden="true"><rect x="20" y="62" width="110" height="74" rx="8" fill="#ff2e93"/><rect x="68" y="62" width="14" height="74" fill="#fff"/><g id="lid"><rect x="12" y="42" width="126" height="24" rx="6" fill="#ff6fb5"/><rect x="68" y="42" width="14" height="24" fill="#fff"/><path d="M75 42Q52 14 50 34Q52 44 75 42ZM75 42Q98 14 100 34Q98 44 75 42Z" fill="#fff" stroke="#ff8cc6" stroke-width="2"/></g></svg>`;
 let sayK=0;
-function openSolo(i){const o=G[i];light(-1);playGirl(o);sayK=0;
+let lastSolo=0;
+function openSolo(i){lastSolo=i;const o=G[i];light(-1);playGirl(o);sayK=0;
  soloIn.innerHTML=`<div class="board"><h2>${o.name}</h2><p class="tt">${o.title}</p><div style="display:grid;gap:6px">${o.stats.map(([l,v])=>`<div class="bar"><span>${l}</span><i><b style="width:0" data-w="${Math.max(0,v)}"></b></i><span>${v}%</span></div>`).join('')}</div><div class="pw"><div><b>Суперсила</b><br>${o.power}</div><div><b>Слабост</b><br>${o.weak}</div></div></div>
 <div class="soloRow"><div class="soloGirl">${girl(o,i,'div')}<div class="say" id="say" aria-live="polite"></div></div><div class="giftZone"><div class="stks" id="stks"></div><button class="gift" id="gift" type="button">${BOX}<span>Отвори кутията</span></button></div></div>
 <p class="note" style="color:#fff">Посочи момичето, за да чуеш фраза. Цъкни стикер, за да подскочи.</p>`;
@@ -512,7 +530,7 @@ function openSolo(i){const o=G[i];light(-1);playGirl(o);sayK=0;
    const SL=[[20,12],[50,6],[80,12],[17,38],[50,32],[83,38],[28,60],[72,60]],st=$('#stks');
    st.innerHTML=packFor(o).slice(0,8).map(([e,t,img],k)=>{const[x,y]=SL[k];return`<figure class="stk" style="--x:${x}%;--y:${y}%;--r:${(k%2?1:-1)*(3+k*2%7)}deg;--dl:${k*.12}s"><span class="sti${img?(String(img).startsWith('img/')?' cut':' ph'):''}">${img?`<img src="${img}" alt="">`:`<span class="emo">${e}</span>`}</span><figcaption>${esc(t)}</figcaption></figure>`}).join('');
    st.onclick=ev=>{const f=ev.target.closest('.stk');if(!f)return;f.classList.remove('wig');void f.offsetWidth;f.classList.add('wig');blip(o.mel[0]+5)}},750)})}
-function closeSolo(){solo.hidden=true;soloIn.innerHTML='';lockScroll(false);stopSong()}
+function closeSolo(){solo.hidden=true;soloIn.innerHTML='';lockScroll(false);stopSong();try{light(lastSolo)}catch(e){}}
 $('#back').addEventListener('click',closeSolo);
 
 /* ---------- game ---------- */
@@ -792,7 +810,7 @@ async function accept(){if(q('ftCall').hidden)return;const my=run;try{P1.pause()
  T.forEach(t=>{t.classList.add('cheer');t.querySelector('.ftb').textContent='Честит рожден ден, Ивана! 🎂'});fan();conf();
  await wait(1800);if(my!==run)return;q('ftVid').classList.add('ending');q('ftHang').classList.add('on');q('ftEnd').classList.add('go')}
 q('ftAcc').addEventListener('click',accept);q('ftDec').addEventListener('click',accept);
-function finish(){run++;clearInterval(tick);[P1,P2].forEach(a=>{try{a.pause();a.loop=false}catch(e){}});I.hidden=true;try{document.documentElement.style.overflow=''}catch(e){}}
+function finish(){run++;clearInterval(tick);try{document.dispatchEvent(new Event('introdone'))}catch(e){}[P1,P2].forEach(a=>{try{a.pause();a.loop=false}catch(e){}});I.hidden=true;try{document.documentElement.style.overflow=''}catch(e){}}
 q('ftEnd').addEventListener('click',finish);q('ftSkip').addEventListener('click',finish);
 const cv=q('ftConf'),cx=cv.getContext('2d');let P=[],raf=0;
 function conf(){if(calm)return;const r=cv.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);const W=r.width,H=r.height;
