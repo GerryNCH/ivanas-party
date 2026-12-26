@@ -822,6 +822,6 @@ function conf(){if(calm)return;const r=cv.getBoundingClientRect();cv.width=r.wid
 
 
 <a id="fsLink" href="https://gerrynch.github.io/ivanas-party/" target="_blank" rel="noopener" hidden style="position:fixed;left:12px;top:12px;z-index:8999;padding:10px 16px;border-radius:999px;background:#fff;color:#c2116a;font:800 15px/1.1 system-ui,sans-serif;text-decoration:none;border:3px solid #ff4fa0;box-shadow:0 4px 14px rgba(0,0,0,.35)">📱 Отвори на цял екран</a>
-<script>(function(){var em=true;try{em=window.self!==window.top}catch(e){}if(em)document.getElementById('fsLink').hidden=false})();</script>
+<script>(function(){var em=true;try{em=window.self!==window.top}catch(e){}if(!em)return;document.getElementById('fsLink').hidden=false;var t=document.getElementById('ftTap');if(!t)return;var a=document.createElement('a');a.href='https://gerrynch.github.io/ivanas-party/';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Отвори партито');a.style.cssText='position:absolute;inset:0;z-index:5;display:block';t.appendChild(a);var g=t.querySelector('.go');if(g)g.textContent='🎉 Докосни, за да започне партито';t.addEventListener('click',function(e){e.stopImmediatePropagation()},true);a.addEventListener('click',function(e){e.stopPropagation()});})();</script>
 </body>
 </html>
