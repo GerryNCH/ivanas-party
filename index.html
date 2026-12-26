@@ -480,8 +480,9 @@ function applyLive(){
  if(typeof rerender==='function')rerender();
 }
 let HBF=null,AUD=new Audio();AUD.preload='auto';
-const SX={o:new Audio('audio/sfx-of.mp3')};SX.o.preload='auto';
-function sfx(k){if(muted)return;duck(700);try{const a=SX[k].cloneNode();a.play().catch(()=>{})}catch(e){}}
+const SXA=new Audio();SXA.preload='auto';let sxOk=false;
+function sxUnlock(){if(sxOk)return;try{SXA.src='audio/sfx-of.mp3';SXA.muted=true;const p=SXA.play();if(p)p.then(()=>{SXA.pause();SXA.currentTime=0;SXA.muted=false;sxOk=true}).catch(()=>{SXA.muted=false})}catch(e){}}
+function sfx(k){if(muted)return;duck(900);try{SXA.muted=false;if(!SXA.src.endsWith('audio/sfx-of.mp3'))SXA.src='audio/sfx-of.mp3';SXA.currentTime=0;SXA.play().catch(()=>{})}catch(e){}}
 async function playFile(f,start=0){try{const u=await chunkUrl(f);if(muted)return;AUD.pause();AUD.src=u;AUD.currentTime=start||0;await AUD.play()}catch(e){}}
 function playGirl(o){stopSong();if(o.songF&&LDB){playFile(o.songF,o.songStart||0)}else if(o.song&&!muted){try{AUD.pause();AUD.src=o.song;AUD.currentTime=0;AUD.play().catch(()=>song(o.mel))}catch(e){song(o.mel)}}else song(o.mel)}
 (async()=>{const c=window.claude;try{LDB=c&&c.use?await c.use('db'):null}catch(e){}if(!LDB)return;
@@ -557,7 +558,7 @@ function boom(txt,[x,y],cls=''){const b=document.createElement('div');b.classNam
 let mic=null,persuadeRes=100;
 function placeMic(f){const a=arena.getBoundingClientRect(),r=f.getBoundingClientRect(),dir=f===ftL?1:-1;
  const x=r.left-a.left+r.width/2+dir*r.width*.32,y=r.top-a.top+r.height*.27;mic.style.transform=`translate(${x}px,${y}px)`}
-function startGame(){ac();stopSong();light(-1);lvl=0;total=0;game.hidden=false;lockScroll(true);startLevel()}
+function startGame(){ac();sxUnlock();stopSong();light(-1);lvl=0;total=0;game.hidden=false;lockScroll(true);startLevel()}
 function startLevel(){run++;const L=LV[lvl];qi=0;sI=0;sF=0;posL=4;posR=4;busy=false;
  arena.className='arena '+(L.type==='boss'?'bossar':L.type);arena.innerHTML=L.type==='race'?'<div class="finish"></div>':L.type==='catch'?'<div class="balc"></div>':'';
  arena.onpointermove=arena.onpointerdown=arena.onkeydown=null;arena.removeAttribute('tabindex');
